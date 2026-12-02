@@ -8,9 +8,12 @@
 
 ## Что понадобится заранее
 
-1. **iPhone** с установленным приложением **Shadowrocket**.
+1. **iPhone** с установленным приложением **Shadowrocket** *(платное, только iOS)*:
+   - [Скачать Shadowrocket в App Store](https://apps.apple.com/app/shadowrocket/id932747118)
 2. **Турецкий Apple ID** для входа в App Store (*Настройки → Медиаматериалы и покупки*). Привязка карты к самому Google-аккаунту не требуется — списание идёт через баланс Apple ID (подарочной картой iTunes TR на ₺3 000 или турецкой картой).
-3. Приложение **Google One** или обычное приложение **Google** *(цветная иконка `G` — подходят оба, модуль автоматически подстраивается под выбранное приложение)*.
+3. Приложение **Google One** или обычное приложение **Google** *(цветная иконка `G` — подходят оба, модуль автоматически подстраивается под выбранное приложение)*:
+   - **Google One:** [App Store (iOS)](https://apps.apple.com/app/google-one/id1451784328) · [Google Play (Android)](https://play.google.com/store/apps/details?id=com.google.android.apps.subscriptions.red)
+   - **Google (цветная `G`):** [App Store (iOS)](https://apps.apple.com/app/google/id284815942) · [Google Play (Android)](https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox)
 
 > Сначала можно **проверить цену без пополнения баланса** — системное окно оплаты Apple покажет итоговую сумму в лирах до подтверждения.
 
