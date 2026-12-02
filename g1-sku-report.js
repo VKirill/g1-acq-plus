@@ -7,10 +7,10 @@
   var COLLECTOR_VERSION = "g1-acq-v9.7-mappings";
   var DEBUG_KEY = "g1.debug.logs.v1";
   var MODE_NAMES = {
-    discount75: "默认模式：土区～三折～ 30TB (One/GoogleApp 自适应) + 土区 20TB",
-    custom: "手动映射",
-    trial: "Ultra 1个月免费试用优先（历史模式）",
-    discount: "Ultra 三个月一折优先（历史模式）"
+    discount75: "По умолчанию: Турция ~−70% 30 ТБ (авто: Google One / Google App) + 20 ТБ",
+    custom: "Ручные правила",
+    trial: "Приоритет: 1 мес. бесплатно Ultra (архивный режим)",
+    discount: "Приоритет: 3 мес. −90% Ultra (архивный режим)"
   };
   var DEFAULT_TARGET = "g1.2tb.ai.12months_ip_90p";
   var LEGACY_TARGET = "g1.2tb.ai.annual";
@@ -24,10 +24,10 @@ function createG1MappingConfig(store) {
   var LIMIT = 30;
   var DEFAULT_REVISION = "defaults-v9.7-tr30tb";
   var SOURCE_PREFIX = "g1.ios.2tb.";
-  var READ_ERROR = "本地映射存储暂未就绪，本次保持响应原样。";
-  var CONFIG_ERROR = "映射配置格式异常，当前暂停改写；请恢复默认后重新编辑。";
-  var WRITE_ERROR = "保存结果未通过回读核对，请刷新页面查看当前配置。";
-  var REVISION_ERROR = "配置已变化，本次未保存；页面已载入最新规则，请重新编辑。";
+  var READ_ERROR = "Локальное хранилище правил пока недоступно — ответ оставлен без изменений.";
+  var CONFIG_ERROR = "Ошибка формата конфигурации правил — подмена приостановлена; сбросьте настройки к стандартным и отредактируйте заново.";
+  var WRITE_ERROR = "Не удалось подтвердить сохранение конфигурации — обновите страницу для проверки.";
+  var REVISION_ERROR = "Конфигурация изменилась, изменения не сохранены — загружены актуальные правила, повторите редактирование.";
   var RULE_FIELDS = ["id", "match", "from", "to", "enabled"];
   var RECORD_FIELDS = ["schemaVersion", "revision", "updatedAt", "customized", "rules"];
 
@@ -43,8 +43,8 @@ function createG1MappingConfig(store) {
     return [
       {
         id: "tr-ultra-legacy",
-        title: "✅ [存活·默认推荐] 🇹🇷 土区～三折～ 30TB (Google One App) & 20TB 老定价直购",
-        description: "【2026-12-01 最新更新】将 30TB (Ultra 20x) 替换为 Google One App 存活老定价 SKU com.google.one.30tb.m（土区约三折 ₺2,949.99/月 ≈ ¥585/月），并保留 20TB (Ultra 5x) -> g1.ios.20tb.m（₺1,989.99/月 ≈ ¥395/月）。需配合土区 Apple ID，在「Google One App」内点 Ultra 20x / 5x 订阅！（默认模式下若检测到 Google App 会自动切换为 GoogleMobile 编号）",
+        title: "✅ [Актуален · По умолчанию] 🇹🇷 Турция ~−70%: 30 ТБ (Google One) и 20 ТБ",
+        description: "[Обновлено 2026-12-01] Подменяет 30 ТБ (Ultra 20x) на рабочий турецкий SKU com.google.one.30tb.m (~₺2 949,99/мес, скидка ~70%) и 20 ТБ (Ultra 5x) на g1.ios.20tb.m (~₺1 989,99/мес). Нужен турецкий Apple ID в App Store. В режиме по умолчанию для приложения Google (цветная G) автоматически подставляется com.google.GoogleMobile.30tb.m.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
@@ -54,8 +54,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "tr-ultra-gmobile",
-        title: "✅ [存活·Google App专用] 🇹🇷 土区～三折～ 30TB (彩色G图标 GoogleMobile) & 20TB",
-        description: "【2026-12-01 最新更新】将 30TB (Ultra 20x) 替换为 Google App（彩色 G 图标）专属老定价 SKU com.google.GoogleMobile.30tb.m（土区约三折），同时保留 20TB -> g1.ios.20tb.m。操作：挂土区 Apple ID，打开「Google App（彩色 G 图标）→ 右上角头像 → Google One 管理」点 Ultra 20x！",
+        title: "✅ [Актуален · Для Google App] 🇹🇷 Турция ~−70%: 30 ТБ (GoogleMobile) и 20 ТБ",
+        description: "[Обновлено 2026-12-01] Подменяет 30 ТБ (Ultra 20x) на SKU для приложения Google (цветная иконка G) com.google.GoogleMobile.30tb.m (~₺2 949,99/мес) и 20 ТБ на g1.ios.20tb.m. Откройте приложение Google → аватар справа сверху → управление Google One → Ultra 20x.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.GoogleMobile.30tb.m", enabled: true },
@@ -65,8 +65,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "tr-ultra-dual",
-        title: "✅ [双槽位同页双挂] 🇹🇷 土区～三折～ 同时挂载 com.google.one.30tb.m + GoogleMobile.30tb.m",
-        description: "把两个土区三折 30TB SKU 同时挂到同一页面的两个按钮：点「Ultra 20x (30TB)」触发 com.google.one.30tb.m，点「Pro 5TB 按月」触发 com.google.GoogleMobile.30tb.m，点「Ultra 5x (20TB)」触发 g1.ios.20tb.m！无需来回切模板即可在当前 App 内连点实测。",
+        title: "✅ [Двойной режим] 🇹🇷 Турция ~−70%: оба SKU 30 ТБ на одной странице",
+        description: "Вешает оба рабочих турецких SKU 30 ТБ на один экран: кнопка Ultra 20x (30 ТБ) вызывает com.google.one.30tb.m, кнопка Pro 5 ТБ (помесячно) вызывает com.google.GoogleMobile.30tb.m, а Ultra 5x (20 ТБ) — g1.ios.20tb.m. Удобно для быстрой проверки без переключения шаблонов.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
@@ -76,8 +76,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "pro-1yuan",
-        title: "⚠️ [待核验/部分封堵] 🔥 0.05折 / $0.29 / 1元开 Pro 5TB（前三月 99% OFF）",
-        description: "仅把 Ultra 5x (20TB) 单独改写为 com.google.gemini.2tb.ai.m.3month_ip_99p（立减99%）。注：12-01 起部分地区/账号该促销通道已被风控拉闸，若弹窗报错请切回上方「土区～三折～」模板。",
+        title: "⚠️ [Частично заблокирован] 🔥 Pro 5 ТБ за ~$0.29/мес (первые 3 мес. −99%)",
+        description: "Подменяет только Ultra 5x (20 ТБ) на com.google.gemini.2tb.ai.m.3month_ip_99p (скидка 99% на 3 месяца). С 01.12.2026 у части регионов и аккаунтов заблокирован — при ошибке вернитесь к турецкому шаблону выше.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true }
@@ -85,8 +85,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "pro-1yuan-from-2tb",
-        title: "⚠️ [待核验/部分封堵] 🔥 0.05折 / $0.29 / 1元开 Pro 5TB（改 2TB AI 月付槽位）",
-        description: "仅把 Pro 月付 (g1.ios.2tb.ai.m) 单独改写为 com.google.gemini.2tb.ai.m.3month_ip_99p，不改年付避免同 ID 冲突。",
+        title: "⚠️ [Частично заблокирован] 🔥 Pro 5 ТБ за ~$0.29/мес (слот 2 ТБ помесячно)",
+        description: "Подменяет только помесячный тариф Pro (g1.ios.2tb.ai.m) на com.google.gemini.2tb.ai.m.3month_ip_99p, не затрагивая годовой тариф во избежание конфликта ID.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.2tb.ai.m", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true }
@@ -94,8 +94,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "pro-12months-90p",
-        title: "⚠️ [可弹窗但促销已停·回退原价] <s>2TB / Pro 5TB · 全年 12个月 1折 (90p)</s>",
-        description: "【实测：商品 ID 仍存在可弹窗，但 Apple Store 后台已关闭 $1.99 首年 1 折属性，弹窗显示原价 $19.99/月】仅把 g1.ios.2tb.ai.m 改写为 g1.2tb.ai.12months_ip_90p。",
+        title: "⚠️ [Акция отключена · полная цена] <s>2 ТБ / Pro 5 ТБ · 12 мес. −90% (90p)</s>",
+        description: "SKU ещё открывает окно оплаты, но в iOS App Store промо-скидка $1.99/мес отключена и отображается полная цена $19.99/мес (подменяет g1.ios.2tb.ai.m → g1.2tb.ai.12months_ip_90p).",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.2tb.ai.m", to: "g1.2tb.ai.12months_ip_90p", enabled: true }
@@ -103,8 +103,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "ultra-75p",
-        title: "❌ [已拉闸下架] <s>真 Ultra 20TB / 30TB · 三个月 2.5折 (75p)</s>",
-        description: "【实测已拉闸：点击提示「购买交易未完成」】原 g1.20tb.3months_ip_75p.acq 与 g1.ai.ultra.3months_ip_75p.acq 已从 iOS App Store 下架，仅留档备查。",
+        title: "❌ [Снят с продажи] <s>Ultra 20 ТБ / 30 ТБ · 3 мес. −75% (75p)</s>",
+        description: "Снят с продажи в iOS App Store (при нажатии выдаёт ошибку транзакции): g1.20tb.3months_ip_75p.acq и g1.ai.ultra.3months_ip_75p.acq. Оставлен для справки.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.20tb.3months_ip_75p.acq", enabled: true },
@@ -113,8 +113,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "ultra-1m-free",
-        title: "❌ [已拉闸下架] <s>真 Ultra 20TB / 30TB · 1个月 $0 免费试用</s>",
-        description: "【实测已拉闸：点击提示「购买交易未完成」】原 g1.20tb.1month_eft.acq 与 g1.ai.ultra.1month_eft.acq 在 iOS 端已不可用，仅留档备查。",
+        title: "❌ [Снят с продажи] <s>Ultra 20 ТБ / 30 ТБ · 1 мес. бесплатно ($0)</s>",
+        description: "Снят с продажи в iOS App Store (при нажатии выдаёт ошибку транзакции): g1.20tb.1month_eft.acq и g1.ai.ultra.1month_eft.acq. Оставлен для справки.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.20tb.1month_eft.acq", enabled: true },
@@ -123,8 +123,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-3-ultra-gemini",
-        title: "🕵️ 10槽位批量探测包 C（真 Ultra 20TB/30TB · com.google.gemini.* 99p/90p/免费家族）",
-        description: "专测真 Ultra (20TB / 30TB) 在 com.google.gemini.* 命名空间下是否存在 0.1折(99p)、1折(90p) 或 1~3个月 $0 免费试用隐藏档！把 10 个候选 Ultra 编号分别塞进页面 10 个按钮，应用后挨个点「按月/包年」所有按钮看哪个能弹出 Apple 付款框！",
+        title: "🕵️ Пакет разведки C (10 слотов · Ultra 20/30 ТБ в com.google.gemini.*)",
+        description: "Тестовый набор для проверки 10 кандидатов Ultra 20/30 ТБ в пространстве com.google.gemini.* (99p / 90p / бесплатный триал). После применения проверьте все кнопки тарифов на экране.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "com.google.gemini.20tb.m.3month_ip_99p", enabled: true },
@@ -141,8 +141,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-4-ultra-g1",
-        title: "🕵️ 10槽位批量探测包 D（真 Ultra 20TB/30TB · One/GoogleMobile/g1.* 家族）",
-        description: "专测真 Ultra (20TB / 30TB) 在 com.google.one.*、com.google.GoogleMobile.* 与 g1.ios.* 命名空间下的 10 个候选档（含 com.google.one.30tb.m、com.google.GoogleMobile.30tb.m、com.google.one.20tb.m、com.google.GoogleMobile.20tb.m 等）。应用后挨个点页面上 10 个按钮实测！",
+        title: "🕵️ Пакет разведки D (10 слотов · Ultra 20/30 ТБ в One / GoogleMobile / g1.*)",
+        description: "Тестовый набор для проверки 10 кандидатов Ultra 20/30 ТБ и 2 ТБ в пространствах com.google.one.*, com.google.GoogleMobile.* и g1.ios.*.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
@@ -159,8 +159,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-1-gemini",
-        title: "🕵️ 10槽位批量探测包 A（com.google.gemini.* 99p/免费/1折家族）",
-        description: "把页面上的 10 个套餐按钮分别替换成 10 个不同的 com.google.gemini.* 候选隐藏 ID！应用后打开升级页，挨个点击「按月/按年」的 100GB/400GB/2TB/Pro/Ultra 按钮：哪个按钮能弹出 Apple 付款框（不报交易未完成），说明该槽位对应的隐藏 ID 在 iOS 真实可购！",
+        title: "🕵️ Пакет разведки A (10 слотов · com.google.gemini.* 99p / триал / 90p)",
+        description: "Назначает на 10 кнопок тарифов 10 скрытых кандидатов com.google.gemini.*. Если кнопка открывает окно оплаты Apple без ошибки — соответствующий SKU активен в iOS.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true },
@@ -177,8 +177,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-2-g1ios",
-        title: "🕵️ 10槽位批量探测包 B（g1.ios.* & com.google.one.* & GoogleMobile.* 老定价家族）",
-        description: "探测 g1.ios.*、com.google.one.* 与 com.google.GoogleMobile.* 命名空间下的老定价与隐藏促销档（含 com.google.one.30tb.m、com.google.GoogleMobile.30tb.m、g1.ios.20tb.m、g1.ios.2tb.y 等 10 个 ID）。同样挨个点页面按钮测试哪个能唤起 Apple 弹窗！",
+        title: "🕵️ Пакет разведки B (10 слотов · архивные g1.ios.* / One / GoogleMobile)",
+        description: "Проверяет 10 архивных и промо-SKU в пространствах g1.ios.*, com.google.one.* и com.google.GoogleMobile.* (включая 30 ТБ, 20 ТБ, 10 ТБ и годовой 2 ТБ).",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true },
@@ -219,7 +219,7 @@ function createG1MappingConfig(store) {
 
   function validateRules(value) {
     if (!Array.isArray(value) || value.length > LIMIT) {
-      return invalidRules("映射需要规则列表，最多保存 30 条。");
+      return invalidRules("Ожидается список правил (максимум 30 записей).");
     }
     var rules = [];
     var ids = Object.create(null);
@@ -231,12 +231,12 @@ function createG1MappingConfig(store) {
           (rule.match !== "exact" && rule.match !== "prefix") ||
           !(rule.match === "exact" ? validSku(rule.from) : validPrefix(rule.from)) ||
           !validSku(rule.to) || typeof rule.enabled !== "boolean") {
-        return invalidRules("请填写完整 SKU；前缀需以点结尾，目标需为 g1.、com.google.one.、com.google.gemini. 或 com.google.GoogleMobile. 编号。");
+        return invalidRules("Укажите корректный SKU; префикс должен заканчиваться точкой, а цель начинаться с g1., com.google.one., com.google.gemini. или com.google.GoogleMobile.");
       }
-      if (rule.from === rule.to) return invalidRules("原始 SKU 与目标 SKU 相同，请填写不同的目标。");
-      if (ids[rule.id]) return invalidRules("规则标识重复，请刷新管理页后重试。");
+      if (rule.from === rule.to) return invalidRules("Исходный и целевой SKU совпадают — укажите другую цель.");
+      if (ids[rule.id]) return invalidRules("Дублируется ID правила — обновите страницу и попробуйте снова.");
       var source = rule.match + ":" + rule.from;
-      if (sources[source]) return invalidRules("相同匹配方式的原始 SKU 已存在，请编辑已有规则。");
+      if (sources[source]) return invalidRules("Правило для этого исходного SKU и типа совпадения уже существует — отредактируйте его.");
       ids[rule.id] = true;
       sources[source] = true;
       rules.push({ id: rule.id, match: rule.match, from: rule.from, to: rule.to, enabled: rule.enabled });
@@ -373,7 +373,7 @@ function createG1MappingConfig(store) {
       selected = preset;
       return true;
     });
-    if (!selected) return saveResult(400, "映射模板不存在，请刷新管理页后重试。", current);
+    if (!selected) return saveResult(400, "Шаблон не найден — обновите страницу и повторите попытку.", current);
 
     var rules = selected.replaceAll ? [] : current.rules.slice();
     var ids = Object.create(null);
@@ -450,7 +450,7 @@ function createG1MappingConfig(store) {
   var method = typeof $request.method === "undefined" ? "GET" : String($request.method).toUpperCase();
   if (method !== "GET" && method !== "POST") {
     headers.Allow = "GET, POST";
-    problem(405, "映射修改请使用本页的保存、删除或恢复默认按钮。");
+    problem(405, "Для изменения правил используйте кнопки «Сохранить», «Удалить» или «Сбросить по умолчанию» на этой странице.");
     return;
   }
   var exportJSON = method === "GET" && /(?:\?|&)format=json(?:&|$)/.test(url);
@@ -474,16 +474,16 @@ function createG1MappingConfig(store) {
       body = url.slice(url.indexOf("?") + 1).split("#")[0];
     }
     if (typeof body !== "string" || !body) {
-      problem(400, "没有收到表单数据；请在小火箭模块页左滑更新模块并重新打开管理页。");
+      problem(400, "Данные формы не получены; обновите модуль в Shadowrocket (свайп влево) и откройте страницу заново.");
       return;
     }
     try {
       if (body.length > 20000 || encodeURIComponent(body).replace(/%[0-9A-F]{2}/g, "x").length > 20000) {
-        problem(413, "本次表单超过 20KB，请分条保存映射。");
+        problem(413, "Размер формы превышает 20 КБ — сохраняйте правила по отдельности.");
         return;
       }
     } catch (error) {
-      problem(400, "表单编码异常，请重新填写后提交。");
+      problem(400, "Ошибка кодировки формы — заполните и отправьте заново.");
       return;
     }
     var parsed = parseForm(body);
@@ -493,14 +493,14 @@ function createG1MappingConfig(store) {
     }
     var fields = parsed.fields;
     if (fields.action !== "upsert" && fields.action !== "delete" && fields.action !== "reset" && fields.action !== "preset") {
-      problem(400, "表单操作未识别，请重新打开管理页。");
+      problem(400, "Неизвестное действие формы — откройте панель управления заново.");
       return;
     }
     if (fields.action === "preset" ? Object.keys(fields).length !== 3 ||
         !Object.prototype.hasOwnProperty.call(fields, "revision") ||
         !Object.prototype.hasOwnProperty.call(fields, "preset") :
         Object.prototype.hasOwnProperty.call(fields, "preset")) {
-      problem(400, "模板表单字段未识别，请重新打开管理页。");
+      problem(400, "Некорректные поля шаблона — откройте панель управления заново.");
       return;
     }
     var result = changeMapping(fields);
@@ -519,9 +519,9 @@ function createG1MappingConfig(store) {
       var scanCleared = storage.write("{}", SCAN_KEY);
       var testCleared = storage.write("{}", TEST_KEY);
       var debugCleared = storage.write("[]", DEBUG_KEY);
-      clearMessage = scanCleared && testCleared && debugCleared ? "本工具的采集、测试与调试日志记录已清空，映射配置保持原样。" : "本地记录清空未完成。";
+      clearMessage = scanCleared && testCleared && debugCleared ? "Журнал сбора, тестов и отладки очищен; правила подмены сохранены." : "Не удалось полностью очистить локальные записи.";
     } catch (error) {
-      clearMessage = "本地存储接口暂未就绪。";
+      clearMessage = "Локальное хранилище пока недоступно.";
     }
   }
 
@@ -559,9 +559,9 @@ function createG1MappingConfig(store) {
       try {
         key = decodeURIComponent((at < 0 ? parts[i] : parts[i].slice(0, at)).replace(/\+/g, " "));
         val = decodeURIComponent((at < 0 ? "" : parts[i].slice(at + 1)).replace(/\+/g, " "));
-      } catch (error) { return { ok: false, error: "表单编码异常，请重新填写后提交。" }; }
+      } catch (error) { return { ok: false, error: "Ошибка кодировки формы — заполните и отправьте заново." }; }
       if (allowed.indexOf(key) === -1 || Object.prototype.hasOwnProperty.call(out, key)) {
-        return { ok: false, error: "表单字段重复或未识别，请重新打开管理页。" };
+        return { ok: false, error: "Дублирующиеся или неизвестные поля формы — откройте панель управления заново." };
       }
       out[key] = val;
     }
@@ -570,20 +570,20 @@ function createG1MappingConfig(store) {
   function changeMapping(fields) {
     if (fields.action === "preset") return engine.applyPreset(fields.revision, fields.preset);
     if (fields.revision !== config.revision) {
-      return { ok: false, status: 409, error: "配置已变化，本次未保存；页面已载入最新规则，请重新编辑。" };
+      return { ok: false, status: 409, error: "Конфигурация изменилась, изменения не сохранены — загружены актуальные правила, повторите редактирование." };
     }
     if (fields.action === "reset") return engine.save(fields.revision, [], true);
     if (config.status !== "default" && config.status !== "custom") {
       return { ok: false, status: config.status === "unavailable" ? 503 : 409,
-        error: "当前映射配置未就绪，请恢复默认后重新编辑。" };
+        error: "Конфигурация правил не готова — сбросьте настройки к стандартным и повторите редактирование." };
     }
     var id = fields.id || "";
     var index = -1;
     var rules = config.rules.slice();
     rules.forEach(function (rule, position) { if (rule.id === id) index = position; });
-    if (id && index === -1) return { ok: false, status: 400, error: "这条规则已不存在，请刷新页面后重新编辑。" };
+    if (id && index === -1) return { ok: false, status: 400, error: "Это правило уже удалено — обновите страницу и повторите редактирование." };
     if (fields.action === "delete") {
-      if (index === -1) return { ok: false, status: 400, error: "请从已有规则的删除按钮提交。" };
+      if (index === -1) return { ok: false, status: 400, error: "Используйте кнопку удаления у существующего правила." };
       rules.splice(index, 1);
     } else {
       formDraft = {
@@ -591,7 +591,7 @@ function createG1MappingConfig(store) {
         to: typeof fields.to === "string" ? fields.to.trim() : "", enabled: fields.enabled === "1"
       };
       if (typeof fields.enabled !== "undefined" && fields.enabled !== "1") {
-        return { ok: false, status: 400, error: "启用状态未识别，请重新勾选后保存。" };
+        return { ok: false, status: 400, error: "Некорректный статус активности — отметьте флажок и сохраните заново." };
       }
       var rule = { id: id || engine.newId(), match: formDraft.match, from: formDraft.from,
         to: formDraft.to, enabled: formDraft.enabled };
@@ -616,7 +616,7 @@ function createG1MappingConfig(store) {
     return value === "discount75" || value === "custom" || value === "trial" || value === "discount" ? value : "";
   }
   function modeName(value) {
-    return mode(value) ? MODE_NAMES[value] : "未记录";
+    return mode(value) ? MODE_NAMES[value] : "не записан";
   }
   function count(value) {
     var number = Number(value);
@@ -643,13 +643,13 @@ function createG1MappingConfig(store) {
   }
 
   var scanStatuses = {
-    "new-skus": "发现并录入新编号",
-    "known-skus": "收到响应，编号与已有记录重复",
-    "no-skus": "收到文本响应，本次没有商品编号",
-    "limit-reached": "收到新编号，已达采集容量上限",
-    "non-text": "收到响应，正文不是可扫描文本"
+    "new-skus": "найдены и добавлены новые SKU",
+    "known-skus": "ответ получен, все SKU уже были в списке",
+    "no-skus": "текстовый ответ получен, SKU не найдены",
+    "limit-reached": "найдены новые SKU, достигнут лимит хранения",
+    "non-text": "ответ получен, тело не является текстом"
   };
-  var scanPaths = ["/", "/ai", "/plans", "/_/…/data/batchexecute", "[其他 one.google.com 路径]"];
+  var scanPaths = ["/", "/ai", "/plans", "/_/…/data/batchexecute", "[другой путь one.google.com]"];
   function recent(value) {
     if (!Array.isArray(value)) return [];
     return value.slice(-10).filter(function (event) {
@@ -660,7 +660,7 @@ function createG1MappingConfig(store) {
     }).map(function (event) {
       return {
         at: event.at,
-        path: scanPaths.indexOf(event.path) !== -1 ? event.path : "[其他 one.google.com 路径]",
+        path: scanPaths.indexOf(event.path) !== -1 ? event.path : "[другой путь one.google.com]",
         bodyType: event.bodyType,
         status: event.status,
         candidateCount: count(event.candidateCount),
@@ -755,41 +755,42 @@ function createG1MappingConfig(store) {
     headers["Content-Disposition"] = 'attachment; filename="g1-debug-log.txt"';
     var txtLines = [
       "====================================================================",
-      "G1 ACQ Plus (" + VERSION + ") — iOS 实时抓包与改写调试日志报告",
-      "导出时间 (UTC): " + new Date().toISOString(),
-      "当前模式: " + modeName(report.configuredMode) + " | 2TB前缀目标: " + (report.configuredTarget || "无"),
+      "G1 ACQ Plus (" + VERSION + ") — Журнал перехвата и подмены SKU (iOS)",
+      "Время экспорта (UTC): " + new Date().toISOString(),
+      "Текущий режим: " + modeName(report.configuredMode) + " | Цель префикса 2TB: " + (report.configuredTarget || "нет"),
       "====================================================================",
       "",
-      "【一、当前启用的映射规则】"
+      "[1. Активные правила подмены]"
     ];
     config.rules.forEach(function (r, idx) {
-      txtLines.push((idx + 1) + ". [" + (r.enabled ? "启用" : "停用") + "][" + r.match + "] " + r.from + " -> " + r.to);
+      txtLines.push((idx + 1) + ". [" + (r.enabled ? "ВКЛ" : "ВЫКЛ") + "][" + r.match + "] " + r.from + " -> " + r.to);
     });
-    txtLines.push("", "【二、最近一次映射执行汇总】");
-    txtLines.push("脚本版本: " + (report.test.version || "暂无") + " | 状态: " + (report.test.status || "暂无") +
-      " | 总替换次数: " + report.test.hitCount + " | 2TB替换次数: " + report.test.annualHitCount +
-      " | 执行时间: " + (report.test.updatedAt || "暂无"));
+    txtLines.push("", "[2. Сводка последнего выполнения]");
+    txtLines.push("Версия скрипта: " + (report.test.version || "нет") + " | Статус: " + (report.test.status || "нет") +
+      " | Всего замен: " + report.test.hitCount + " | Замен 2TB: " + report.test.annualHitCount +
+      " | Время: " + (report.test.updatedAt || "нет"));
     report.test.matchedFrom.forEach(function (m) {
       txtLines.push("  * " + m.id + " -> " + (m.to || "") + " (x" + m.count + ")");
     });
-    txtLines.push("", "【三、iOS 实时抓包与改写调试日志 (最近 " + debugLogs.length + " 条，按时间倒序)】");
+    txtLines.push("", "[3. Логи перехвата iOS (последние " + debugLogs.length + ", сначала новые)]");
     debugLogs.slice().reverse().forEach(function (item, idx) {
       txtLines.push("--------------------------------------------------------------------");
       txtLines.push("#" + (idx + 1) + " [" + (item.at || "") + "] HTTP " + (item.status || 200) + " " + (item.method || "GET") + " " + (item.url || ""));
       if (item.rpcids || item.country || item.currency) {
-        txtLines.push("   RPC: " + (item.rpcids || "-") + " | 账号国家/地区: " + (item.country || "-") + " | 币种: " + (item.currency || "-"));
+        txtLines.push("   RPC: " + (item.rpcids || "-") + " | Страна/регион: " + (item.country || "-") + " | Валюта: " + (item.currency || "-"));
       }
-      txtLines.push("   正文长度: " + item.bodyLen + " B (" + (item.contentType || "") + ") | 是否改写端点: " + (item.isTargetEndpoint ? "是" : "否"));
-      txtLines.push("   发现原始 SKU: " + ((Array.isArray(item.foundSkus) && item.foundSkus.length) ? item.foundSkus.join(", ") : "无"));
-      txtLines.push("   实际改写结果: " + ((Array.isArray(item.rewritten) && item.rewritten.length) ? item.rewritten.join(", ") : "0 命中 (启用规则数:" + (item.activeRulesCount || 0) + ")"));
-      txtLines.push("   正文切片: " + (item.snippet || ""));
+      txtLines.push("   Размер тела: " + item.bodyLen + " B (" + (item.contentType || "") + ") | Целевой эндпоинт: " + (item.isTargetEndpoint ? "да" : "нет"));
+      txtLines.push("   Найдены исходные SKU: " + ((Array.isArray(item.foundSkus) && item.foundSkus.length) ? item.foundSkus.join(", ") : "нет"));
+      txtLines.push("   Результат подмены: " + ((Array.isArray(item.rewritten) && item.rewritten.length) ? item.rewritten.join(", ") : "0 совпадений (активных правил: " + (item.activeRulesCount || 0) + ")"));
+      txtLines.push("   Фрагмент ответа: " + (item.snippet || ""));
     });
-    txtLines.push("", "【四、累计采集到的候选 SKU (" + report.scan.skus.length + " 个)】");
+    txtLines.push("", "[4. Собранные кандидаты SKU (" + report.scan.skus.length + " шт.)]");
     report.scan.skus.forEach(function (s) {
       txtLines.push("  - " + s.id + " (x" + s.count + ", lastSeen=" + s.lastSeen + ")");
     });
     txtLines.push("", "====================================================================");
-    txtLines.push("有问题联系推特：https://x.com/zixunclub");
+    txtLines.push("Репозиторий (RU fork): https://github.com/VKirill/g1-acq-plus");
+    txtLines.push("Upstream: https://github.com/Dgkncn/g1-acq-plus & https://github.com/crhywun/g1-acq");
     txtLines.push("====================================================================");
     $done({ response: { status: 200, headers: headers, body: txtLines.join("\n") } });
     return;
@@ -801,23 +802,23 @@ function createG1MappingConfig(store) {
     });
   }
   function fallbackName(row) {
-    if (!row.fallback) return "否";
+    if (!row.fallback) return "нет";
     var discount = /_ip_(\d+p)\.acq$/.exec(row.to || "");
-    return discount ? discount[1] : "是";
+    return discount ? discount[1] : "да";
   }
   function table(items, withTime) {
-    if (!items.length) return "<p>暂无记录。</p>";
-    return "<div class=scroll><table><thead><tr><th>完整商品编号</th><th>次数</th>" +
-      (withTime ? "<th>最近发现时间（UTC）</th><th>新增映射</th>" : "<th>实际目标 SKU</th><th>备用档</th>") + "</tr></thead><tbody>" +
+    if (!items.length) return "<p>Записей пока нет.</p>";
+    return "<div class=scroll><table><thead><tr><th>Полный SKU</th><th>Кол-во</th>" +
+      (withTime ? "<th>Последнее обнаружение (UTC)</th><th>Новое правило</th>" : "<th>Целевой SKU</th><th>Резерв</th>") + "</tr></thead><tbody>" +
       items.map(function (row) {
         return "<tr><td><code>" + escape(row.id) + "</code></td><td>" + row.count + "</td>" +
-          (withTime ? "<td>" + escape(row.lastSeen) + "</td><td><a href=\"" + ROOT + "?from=" + escape(encodeURIComponent(row.id)) + "#new-mapping\">用作源 SKU</a></td>" :
-            "<td><code>" + escape(row.to || "未记录") + "</code></td><td>" + fallbackName(row) + "</td>") + "</tr>";
+          (withTime ? "<td>" + escape(row.lastSeen) + "</td><td><a href=\"" + ROOT + "?from=" + escape(encodeURIComponent(row.id)) + "#new-mapping\">Взять как исходный</a></td>" :
+            "<td><code>" + escape(row.to || "не записан") + "</code></td><td>" + fallbackName(row) + "</td>") + "</tr>";
       }).join("") + "</tbody></table></div>";
   }
   function recentTable(events) {
-    if (!events.length) return "<p>尚无逐次响应记录；旧版采集数据没有这项诊断。</p>";
-    return "<div class=scroll><table><thead><tr><th>时间（UTC）</th><th>路径分类</th><th>本次结果</th><th>识别编号</th><th>新增录入</th><th>容量外编号</th></tr></thead><tbody>" +
+    if (!events.length) return "<p>Пошаговых записей ответов пока нет.</p>";
+    return "<div class=scroll><table><thead><tr><th>Время (UTC)</th><th>Путь</th><th>Результат</th><th>Найдено SKU</th><th>Новых</th><th>Сверх лимита</th></tr></thead><tbody>" +
       events.slice().reverse().map(function (event) {
         return "<tr><td>" + escape(event.at) + "</td><td>" + escape(event.path) +
           "</td><td>" + scanStatuses[event.status] + "</td><td>" + event.candidateCount +
@@ -826,44 +827,44 @@ function createG1MappingConfig(store) {
   }
   function debugLogSection(logs) {
     if (!logs || !logs.length) {
-      return "<section id=debug-logs><h2>🛠️ iOS 实时抓包与改写调试日志（最近 25 条）</h2>" +
-        "<p class=error>⚠️ 当前尚未捕获到任何 <code>one.google.com</code> 的响应！</p>" +
-        "<p class=note><strong>排查清单：</strong><br>1. 请确认小火箭顶部的 VPN 总开关已开启；<br>2. 请确认「配置 → (i) → HTTPS 解密」已开启，且证书已在「系统设置 → 通用 → 关于本机 → 证书信任设置」中勾选完全信任；<br>3. 请从手机后台<strong>彻底划掉 Google App / Google One App</strong>（清除页面缓存），然后重新打开进入升级方案页，再回来刷新本页查看调试日志。</p></section>";
+      return "<section id=debug-logs><h2>🛠️ Логи перехвата и подмены iOS (последние 25)</h2>" +
+        "<p class=error>⚠️ Пока не перехвачено ни одного ответа от <code>one.google.com</code>.</p>" +
+        "<p class=note><strong>Чек-лист проверки:</strong><br>1. Убедитесь, что главный VPN-тумблер Shadowrocket включён и режим маршрутизации = <strong>Настройка (Config)</strong>;<br>2. Проверьте, что в <strong>Настройка → default.conf → Расшифровка HTTPS</strong> тумблер включён, а сертификат доверен в <strong>Настройки iPhone → Основные → Об этом устройстве → Доверие сертификатам</strong>;<br>3. <strong>Полностью закройте свайпом вверх Google One / Google App</strong> (сброс кэша), откройте заново страницу выбора тарифа и обновите эту страницу.</p></section>";
     }
-    return "<section id=debug-logs><h2>🛠️ iOS 实时抓包与改写调试日志（最近 " + logs.length + " 条）</h2>" +
-      "<p class=note>实时记录每一条经过 <code>one.google.com</code> 的 HTTP 请求、RPC ID、正文长度、提取到的原始 SKU、实际改写结果及响应正文切片（点击导出 TXT / JSON 可一键发给开发者排查）。</p>" +
-      "<div class=scroll><table><thead><tr><th>时间 / 状态</th><th>请求路径 &amp; RPC</th><th>发现的原始 SKU</th><th>实际改写结果</th><th>正文切片 / 长度</th></tr></thead><tbody>" +
+    return "<section id=debug-logs><h2>🛠️ Логи перехвата и подмены iOS (последние " + logs.length + ")</h2>" +
+      "<p class=note>Фиксирует каждый перехваченный запрос к <code>one.google.com</code>: RPC ID, размер ответа, найденные исходные SKU, результат подмены и фрагмент тела ответа (экспорт в TXT/JSON доступен выше).</p>" +
+      "<div class=scroll><table><thead><tr><th>Время / Статус</th><th>Путь и RPC</th><th>Исходные SKU</th><th>Результат подмены</th><th>Фрагмент / Размер</th></tr></thead><tbody>" +
       logs.slice().reverse().map(function (item) {
         var foundHtml = (Array.isArray(item.foundSkus) && item.foundSkus.length) ?
-          item.foundSkus.map(function (s) { return "<code>" + escape(s) + "</code>"; }).join("<br>") : "<span class=note>无 SKU</span>";
+          item.foundSkus.map(function (s) { return "<code>" + escape(s) + "</code>"; }).join("<br>") : "<span class=note>нет SKU</span>";
         var rewHtml = (Array.isArray(item.rewritten) && item.rewritten.length) ?
           "<strong style=\"color:#176238\">" + item.rewritten.map(function (s) { return "<code>" + escape(s) + "</code>"; }).join("<br>") + "</strong>" :
-          (item.isTargetEndpoint ? "<span style=\"color:#9b2420\">0 命中 (规则数:" + (item.activeRulesCount || 0) + ")</span>" : "<span class=note>非改写路径</span>");
+          (item.isTargetEndpoint ? "<span style=\"color:#9b2420\">0 совпадений (правил: " + (item.activeRulesCount || 0) + ")</span>" : "<span class=note>не целевой путь</span>");
         return "<tr><td>" + escape((item.at || "").replace("T", " ").slice(0, 19)) + "<br><span class=badge>HTTP " + escape(item.status || 200) + "</span></td>" +
           "<td><strong>" + escape(item.method || "GET") + "</strong> <code>" + escape(item.url || "") + "</code>" +
           (item.rpcids ? "<br><span class=badge style=\"background:#eef3ff;color:#1259be\">rpcids=" + escape(item.rpcids) + "</span>" : "") +
-          ((item.country || item.currency) ? "<br><span class=badge style=\"background:#fff4e5;color:#9a5b13\">地区=" + escape(item.country || "?") + " / 币种=" + escape(item.currency || "?") + "</span>" : "") + "</td>" +
+          ((item.country || item.currency) ? "<br><span class=badge style=\"background:#fff4e5;color:#9a5b13\">Регион=" + escape(item.country || "?") + " / Валюта=" + escape(item.currency || "?") + "</span>" : "") + "</td>" +
           "<td>" + foundHtml + "</td><td>" + rewHtml + "</td>" +
-          "<td><span class=note>长度: " + escape(item.bodyLen) + " B (" + escape(item.contentType || "") + ")</span><br><code style=\"font-size:12px;color:#46556b\">" + escape(item.snippet || "") + "</code></td></tr>";
+          "<td><span class=note>Размер: " + escape(item.bodyLen) + " B (" + escape(item.contentType || "") + ")</span><br><code style=\"font-size:12px;color:#46556b\">" + escape(item.snippet || "") + "</code></td></tr>";
       }).join("") + "</tbody></table></div></section>";
   }
   function iosCampaignTrapper() {
     var links = [
-      { name: "1. Gemini 反向免卡试用横幅", url: "https://one.google.com/ai?utm_source=g1&utm_medium=ios&utm_campaign=G1_GEMINI_REVERSE_TRIAL_UPSELL_BANNER&g1_landing_page=75&hl=zh_CN" },
-      { name: "2. Gemini Pro 99% OFF (0.1折) 活动", url: "https://one.google.com/ai?utm_source=gemini&utm_medium=ios&utm_campaign=GEMINI_PRO_99P_PROMO&g1_landing_page=75&hl=zh_CN" },
-      { name: "3. 相册老用户召回特惠 (Photos Winback)", url: "https://one.google.com/ai?utm_source=photos&utm_medium=ios&utm_campaign=PHOTOS_WINBACK_PROMO&g1_landing_page=6&hl=zh_CN" },
-      { name: "4. 云端硬盘召回特惠 (Drive Winback)", url: "https://one.google.com/ai?utm_source=drive&utm_medium=ios&utm_campaign=DRIVE_WINBACK_PROMO&g1_landing_page=5&hl=zh_CN" },
-      { name: "5. Gemini Advanced 专属升级通道", url: "https://one.google.com/ai?utm_source=gemini&utm_medium=ios&utm_campaign=GEMINI_ADVANCED_UPSELL&g1_landing_page=65&hl=zh_CN" },
-      { name: "6. AI Ultra 5x/20x 推广横幅", url: "https://one.google.com/ai?utm_source=google_one&utm_medium=ios&utm_campaign=G1_AI_ULTRA_PROMO&g1_landing_page=75&hl=zh_CN" },
-      { name: "7. 学生 AI Pro 专属促销入口", url: "https://one.google.com/ai?utm_source=g1&utm_medium=ios&utm_campaign=STUDENT_AI_PRO_PROMO&g1_landing_page=75&hl=zh_CN" },
-      { name: "8. Google One 动态隐藏方案页 (/plans)", url: "https://one.google.com/plans?utm_source=g1&utm_medium=ios&utm_campaign=G1_DYNAMIC_PLANS_PROMO&g1_landing_page=2" }
+      { name: "1. Баннер обратного триала Gemini", url: "https://one.google.com/ai?utm_source=g1&utm_medium=ios&utm_campaign=G1_GEMINI_REVERSE_TRIAL_UPSELL_BANNER&g1_landing_page=75&hl=ru" },
+      { name: "2. Промо Gemini Pro −99% (99p)", url: "https://one.google.com/ai?utm_source=gemini&utm_medium=ios&utm_campaign=GEMINI_PRO_99P_PROMO&g1_landing_page=75&hl=ru" },
+      { name: "3. Возврат пользователей Google Фото (Photos Winback)", url: "https://one.google.com/ai?utm_source=photos&utm_medium=ios&utm_campaign=PHOTOS_WINBACK_PROMO&g1_landing_page=6&hl=ru" },
+      { name: "4. Возврат пользователей Google Диска (Drive Winback)", url: "https://one.google.com/ai?utm_source=drive&utm_medium=ios&utm_campaign=DRIVE_WINBACK_PROMO&g1_landing_page=5&hl=ru" },
+      { name: "5. Спецвход Gemini Advanced Upsell", url: "https://one.google.com/ai?utm_source=gemini&utm_medium=ios&utm_campaign=GEMINI_ADVANCED_UPSELL&g1_landing_page=65&hl=ru" },
+      { name: "6. Промо-баннер AI Ultra 5x/20x", url: "https://one.google.com/ai?utm_source=google_one&utm_medium=ios&utm_campaign=G1_AI_ULTRA_PROMO&g1_landing_page=75&hl=ru" },
+      { name: "7. Студенческий вход AI Pro", url: "https://one.google.com/ai?utm_source=g1&utm_medium=ios&utm_campaign=STUDENT_AI_PRO_PROMO&g1_landing_page=75&hl=ru" },
+      { name: "8. Динамическая страница тарифов (/plans)", url: "https://one.google.com/plans?utm_source=g1&utm_medium=ios&utm_campaign=G1_DYNAMIC_PLANS_PROMO&g1_landing_page=2&hl=ru" }
     ];
-    return "<section id=ios-campaign-trapper><h2>🚀 iOS 隐藏活动链接诱捕器（诱骗服务端吐出隐藏 SKU）</h2>" +
-      "<p class=note>保持小火箭开启，在 Safari 点击下方任意一条带特殊 <code>utm_campaign</code> 参数的链接打开 Google One 方案页。若当前 Google 账号命中某条隐藏促销资格，Google 服务端会在响应里直接下发专属隐藏 iOS SKU，并自动被本脚本收入下方「候选 SKU 清单」与「调试日志」！</p>" +
+    return "<section id=ios-campaign-trapper><h2>🚀 Проверка скрытых промо-ссылок iOS</h2>" +
+      "<p class=note>При включённом Shadowrocket откройте любую ссылку ниже с параметром <code>utm_campaign</code>. Если аккаунт подходит под скрытую акцию, сервер Google вернёт промо-SKU, и скрипт автоматически запишет его в «Собранные кандидаты SKU» и «Логи перехвата».</p>" +
       "<div class=preset-grid>" + links.map(function (item) {
         return "<div class=preset style=\"border:1px solid #d7e0ec;border-radius:10px;padding:12px;background:#fafbfd\">" +
           "<strong>" + escape(item.name) + "</strong><br><code style=\"font-size:12px;color:#46556b\">" + escape(item.url.replace("https://one.google.com", "")) + "</code>" +
-          "<div style=\"margin-top:10px\"><a class=primary style=\"display:inline-block;padding:6px 12px;border-radius:6px;text-decoration:none;font-size:14px\" href=\"" + escape(item.url) + "\" target=\"_blank\" rel=\"noopener\">点击诱捕访问 →</a></div></div>";
+          "<div style=\"margin-top:10px\"><a class=primary style=\"display:inline-block;padding:6px 12px;border-radius:6px;text-decoration:none;font-size:14px\" href=\"" + escape(item.url) + "\" target=\"_blank\" rel=\"noopener\">Открыть ссылку →</a></div></div>";
       }).join("") + "</div></section>";
   }
   var validConfig = config.status === "default" || config.status === "custom";
@@ -873,10 +874,10 @@ function createG1MappingConfig(store) {
     report.test.mappingRevision === config.revision && report.test.mappingUpdatedAt === config.updatedAt &&
     report.test.mappingStatus === config.status;
   var notices = {
-    preset: "模板已保存到本机；对应规则已启用，下一次匹配的方案页响应会读取新配置。",
-    saved: "映射已保存到本机；下一次方案页响应会读取这些规则。",
-    deleted: "映射规则已删除；采集和执行历史保持原样。",
-    reset: "已恢复默认土区～三折～ 30TB (com.google.one.30tb.m / GoogleMobile 自适应) + 20TB 映射；采集和执行历史保持原样。"
+    preset: "Шаблон сохранён на устройстве и включён — новые правила сработают при следующем открытии страницы тарифов.",
+    saved: "Правило сохранено на устройстве — вступит в силу при следующем открытии страницы тарифов.",
+    deleted: "Правило удалено; история сбора и логов сохранена.",
+    reset: "Восстановлены стандартные турецкие правила: 30 ТБ (авто: com.google.one.30tb.m / GoogleMobile) и 20 ТБ (g1.ios.20tb.m); история сохранена."
   };
   var notice = query("notice");
   var noticeText = method === "GET" && config.updatedAt && Object.prototype.hasOwnProperty.call(notices, notice) ? notices[notice] : "";
@@ -898,9 +899,9 @@ function createG1MappingConfig(store) {
     return "<input type=hidden name=revision value=\"" + escape(config.revision) + "\">";
   }
   function presetTemplates() {
-    return "<section id=mapping-presets><h2>预制映射模板</h2>" +
-      "<p>点击“应用模板”直接保存：更新并启用相同匹配方式与原始 SKU 的规则，保留其他手动规则和历史记录。</p>" +
-      "<p class=note>保存后重新进入方案页，下一次匹配响应使用新配置。“当前规则一致”只比较本地配置；实际执行结果见下方记录。</p>" +
+    return "<section id=mapping-presets><h2>Готовые шаблоны подмены</h2>" +
+      "<p>Нажатие «Применить шаблон» сразу сохраняет и активирует правила из выбранного шаблона (история логов сохраняется).</p>" +
+      "<p class=note>После сохранения полностью закройте и заново откройте Google One / Google App. Метка «Активен сейчас» сравнивает только локальные правила; фактический результат смотрите в логах ниже.</p>" +
       "<div class=preset-grid>" + presetCatalog.map(function (preset) {
         var matches = validConfig && preset.rules.every(function (target) {
           return config.rules.some(function (rule) {
@@ -908,124 +909,124 @@ function createG1MappingConfig(store) {
           });
         });
         var pairs = preset.rules.map(function (rule) {
-          return "<div class=preset-pair><span class=note>" + (rule.match === "exact" ? "完整 SKU" : "SKU 前缀") +
-            "</span><code>" + escape(rule.from) + "</code><span aria-label=替换为>↓</span><code>" + escape(rule.to) + "</code></div>";
+          return "<div class=preset-pair><span class=note>" + (rule.match === "exact" ? "Точный SKU" : "Префикс SKU") +
+            "</span><code>" + escape(rule.from) + "</code><span aria-label=\"заменяется на\">↓</span><code>" + escape(rule.to) + "</code></div>";
         }).join("");
         return "<form class=preset method=get action=\"" + ROOT + "\"><fieldset" +
           (!writable || !validConfig ? " disabled" : "") + "><legend>" + escape(preset.title).replace(/&lt;s&gt;/g, "<s>").replace(/&lt;\/s&gt;/g, "</s>") + "</legend>" +
           revisionInput() + "<input type=hidden name=preset value=\"" + escape(preset.id) + "\">" +
           "<p class=note>" + escape(preset.description) + "</p>" + pairs +
-          (matches ? "<p class=preset-state>当前规则一致</p>" : "") +
-          "<button class=primary type=submit name=action value=preset>应用模板</button></fieldset></form>";
+          (matches ? "<p class=preset-state>Активен сейчас</p>" : "") +
+          "<button class=primary type=submit name=action value=preset>Применить шаблон</button></fieldset></form>";
       }).join("") + "</div></section>";
   }
   function ruleForm(rule, isNew) {
     var draft = formDraft && formDraft.id === rule.id ? formDraft : rule;
     var disabled = !writable || !validConfig || (isNew && config.rules.length >= engine.limit);
-    var select = "<option value=exact" + (draft.match === "exact" ? " selected" : "") + ">完整 SKU</option>" +
-      "<option value=prefix" + (draft.match === "prefix" ? " selected" : "") + ">SKU 前缀（以点结尾）</option>";
-    if (draft.match !== "exact" && draft.match !== "prefix") select = "<option value=\"\" selected>请选择匹配方式</option>" + select;
+    var select = "<option value=exact" + (draft.match === "exact" ? " selected" : "") + ">Точный SKU</option>" +
+      "<option value=prefix" + (draft.match === "prefix" ? " selected" : "") + ">Префикс SKU (с точкой на конце)</option>";
+    if (draft.match !== "exact" && draft.match !== "prefix") select = "<option value=\"\" selected>Выберите тип совпадения</option>" + select;
     return "<form class=rule method=get action=\"" + ROOT + "\"" + (isNew ? " id=new-mapping" : "") + ">" +
-      "<fieldset" + (disabled ? " disabled" : "") + "><legend>" + (isNew ? "新增映射" : "编辑映射") + "</legend>" +
+      "<fieldset" + (disabled ? " disabled" : "") + "><legend>" + (isNew ? "Добавить правило" : "Редактировать правило") + "</legend>" +
       revisionInput() + "<input type=hidden name=id value=\"" + escape(rule.id) + "\">" +
-      "<div class=fields><label>匹配方式<select name=match required>" + select + "</select></label>" +
-      "<label class=check><input type=checkbox name=enabled value=1" + (draft.enabled ? " checked" : "") + ">启用这条规则</label>" +
-      "<label>原始 SKU<input name=from type=text list=sku-candidates required maxlength=175 pattern=\"(?:g1\\.|com\\.google\\.(?:one|gemini|GoogleMobile)\\.)[A-Za-z0-9._\\-]{1,160}\" autocomplete=off autocapitalize=none spellcheck=false value=\"" +
+      "<div class=fields><label>Тип совпадения<select name=match required>" + select + "</select></label>" +
+      "<label class=check><input type=checkbox name=enabled value=1" + (draft.enabled ? " checked" : "") + ">Включить правило</label>" +
+      "<label>Исходный SKU<input name=from type=text list=sku-candidates required maxlength=175 pattern=\"(?:g1\\.|com\\.google\\.(?:one|gemini|GoogleMobile)\\.)[A-Za-z0-9._\\-]{1,160}\" autocomplete=off autocapitalize=none spellcheck=false value=\"" +
       escape(draft.from.slice(0, 300)) + "\" placeholder=\"g1.ios.30tb.ai.pro.m\"></label>" +
-      "<label>目标 SKU<input name=to type=text list=sku-candidates required maxlength=175 pattern=\"(?:g1\\.|com\\.google\\.(?:one|gemini|GoogleMobile)\\.)[A-Za-z0-9._\\-]{0,159}[A-Za-z0-9_\\-]\" autocomplete=off autocapitalize=none spellcheck=false value=\"" +
+      "<label>Целевой SKU<input name=to type=text list=sku-candidates required maxlength=175 pattern=\"(?:g1\\.|com\\.google\\.(?:one|gemini|GoogleMobile)\\.)[A-Za-z0-9._\\-]{0,159}[A-Za-z0-9_\\-]\" autocomplete=off autocapitalize=none spellcheck=false value=\"" +
       escape(draft.to.slice(0, 300)) + "\" placeholder=\"com.google.one.30tb.m\"></label></div>" +
-      "<div class=actions><button class=primary type=submit name=action value=upsert>" + (isNew ? "添加并保存" : "保存这条映射") + "</button>" +
-      (isNew ? "" : "<button class=delete type=submit name=action value=delete formnovalidate>删除这条映射</button>") + "</div></fieldset></form>";
+      "<div class=actions><button class=primary type=submit name=action value=upsert>" + (isNew ? "Добавить и сохранить" : "Сохранить правило") + "</button>" +
+      (isNew ? "" : "<button class=delete type=submit name=action value=delete formnovalidate>Удалить правило</button>") + "</div></fieldset></form>";
   }
   function mappingEditor() {
     var hasLegacyBlocked30tb = validConfig && config.customized && config.rules.some(function (rule) {
       return rule.enabled && rule.to === "g1.ios.30tb.m";
     });
-    var parts = ["<section id=mapping-editor><h2>映射管理</h2>",
-      "<p>修改原始 SKU、目标 SKU 或启用状态后，点击该条的保存按钮。</p>",
-      "<p><strong>当前启用 " + enabledCount + " 条 / 共 " + config.rules.length + " 条</strong>，最多 " + engine.limit + " 条。</p>",
-      "<p>配置保存时间（UTC）：" + escape(config.updatedAt || "正在使用内建默认值，尚未手动保存") + "</p>"];
+    var parts = ["<section id=mapping-editor><h2>Редактор правил подмены</h2>",
+      "<p>Измените исходный/целевой SKU или статус и нажмите кнопку сохранения нужного правила.</p>",
+      "<p><strong>Включено " + enabledCount + " из " + config.rules.length + "</strong> (максимум " + engine.limit + ").</p>",
+      "<p>Время сохранения (UTC): " + escape(config.updatedAt || "используются встроенные правила по умолчанию") + "</p>"];
     if (hasLegacyBlocked30tb) {
-      parts.push("<p class=error role=alert>⚠️ 检测到本机仍保存着旧版已封堵的 <code>g1.ios.30tb.m</code> 规则！请在上方「预制映射模板」一键应用最新土区～三折～模板（<code>com.google.one.30tb.m</code> 或 <code>com.google.GoogleMobile.30tb.m</code>），或点击下方「恢复默认映射」。</p>");
+      parts.push("<p class=error role=alert>⚠️ На устройстве всё ещё сохранено устаревшее заблокированное правило <code>g1.ios.30tb.m</code>! Примените актуальный турецкий шаблон выше (<code>com.google.one.30tb.m</code> или <code>com.google.GoogleMobile.30tb.m</code>) либо нажмите «Сбросить правила по умолчанию» ниже.</p>");
     }
     if (!validConfig) parts.push("<p class=error role=alert>" + escape(config.error) + "</p>");
-    else if (applied) parts.push("<p class=success>最近一次映射执行已读取当前配置；当次改写 " + report.test.hitCount + " 次。</p>");
-    else parts.push("<p class=note>等待下一次方案页响应读取当前配置；保存后重新进入 Google One App / Google App 方案页，再刷新这里核对。</p>");
-    if (validConfig && enabledCount === 0) parts.push("<p class=note>当前没有启用的规则：继续采集，响应正文保持原样。</p>");
-    if (!writable) parts.push("<p class=error>本地映射存储暂未就绪，编辑按钮已停用。</p>");
-    parts.push("<p class=note>完整 SKU 优先；前缀规则按更长的前缀优先，前缀需以点结尾。停用的规则不参与匹配；每个原始编号只替换一次，目标不会继续串联替换。</p>");
+    else if (applied) parts.push("<p class=success>Последнее выполнение использовало текущую конфигурацию; выполнено замен: " + report.test.hitCount + ".</p>");
+    else parts.push("<p class=note>Ожидается следующий ответ страницы тарифов; после сохранения перезапустите Google One / Google App и обновите эту страницу.</p>");
+    if (validConfig && enabledCount === 0) parts.push("<p class=note>Нет активных правил: сбор SKU продолжается, ответы не изменяются.</p>");
+    if (!writable) parts.push("<p class=error>Локальное хранилище недоступно — редактирование отключено.</p>");
+    parts.push("<p class=note>Точный SKU имеет приоритет над префиксом; среди префиксов побеждает самый длинный. Выключенные правила игнорируются; каждый исходный SKU заменяется один раз без цепочек.</p>");
     parts.push("<datalist id=sku-candidates>" + Object.keys(candidates).sort().map(function (id) {
       return "<option value=\"" + escape(id) + "\"></option>";
     }).join("") + "</datalist>");
     config.rules.forEach(function (rule) { parts.push(ruleForm(rule, false)); });
-    if (orphanDraft) parts.push("<p class=note>上次填写的保存结果尚未确认，内容已保留在新增框中；刷新核对当前规则后再保存。</p>");
+    if (orphanDraft) parts.push("<p class=note>Предыдущее сохранение не подтверждено — черновик оставлен в форме добавления; обновите страницу для сверки.</p>");
     parts.push(ruleForm(newRule, true));
-    if (config.rules.length >= engine.limit) parts.push("<p class=note>已达到规则上限，删除一条后即可新增。</p>");
+    if (config.rules.length >= engine.limit) parts.push("<p class=note>Достигнут лимит правил — удалите лишнее, чтобы добавить новое.</p>");
     parts.push("<form class=reset method=get action=\"" + ROOT + "\">" + revisionInput() +
-      "<button type=submit name=action value=reset" + (!writable ? " disabled" : "") + ">恢复默认映射</button></form>",
-      "<p class=note>恢复默认会把当前规则替换为最新土区～三折～ 30TB（com.google.one.30tb.m，Google App 下自动切 com.google.GoogleMobile.30tb.m）与土区 20TB（g1.ios.20tb.m）内建规则；采集和执行历史保留。</p></section>");
+      "<button type=submit name=action value=reset" + (!writable ? " disabled" : "") + ">Сбросить правила по умолчанию</button></form>",
+      "<p class=note>Сброс вернёт встроенные турецкие правила: 30 ТБ (com.google.one.30tb.m, в Google App автоматически com.google.GoogleMobile.30tb.m) и 20 ТБ (g1.ios.20tb.m); история логов сохранится.</p></section>");
     return parts.join("");
   }
   var latestScan = report.scan.recentResponses.length ?
     report.scan.recentResponses[report.scan.recentResponses.length - 1] : null;
   var scanVersionStatus = report.scan.version === COLLECTOR_VERSION ?
-    "记录来自本版采集脚本；按响应时间与计数判断是否产生了新记录。" :
-    report.scan.version ? "旧采集记录；尚未保存本版采集响应记录。" : "尚未保存本版采集响应记录。";
+    "Записи сделаны текущей версией скрипта; следите за временем и счётчиком ответов." :
+    report.scan.version ? "Обнаружены старые записи; новых ответов текущей версии пока нет." : "Ответов текущей версии скрипта пока не зафиксировано.";
   var configuredOffers = config.mode === "discount75" ?
-    "当前默认启用土区～三折～ 30TB（Google One App 用 com.google.one.30tb.m，Google App 自动切 com.google.GoogleMobile.30tb.m）与土区 20TB（g1.ios.20tb.m）。" :
-    config.mode === "custom" ? "当前使用手动映射，目标以映射管理中的启用规则为准。" : "当前映射配置未就绪，暂停改写。";
+    "По умолчанию активны турецкие SKU: 30 ТБ (Google One → com.google.one.30tb.m, Google App → com.google.GoogleMobile.30tb.m) и 20 ТБ (g1.ios.20tb.m)." :
+    config.mode === "custom" ? "Используются ручные правила из редактора выше." : "Конфигурация не готова — подмена приостановлена.";
   var statuses = {
-    "rewritten": "已执行字符串替换",
-    "no-match": "本次响应未命中启用的映射规则",
-    "non-text": "本次响应没有可处理的文本正文",
-    "config-error": "映射配置读取异常，本次保持响应原样"
+    "rewritten": "подмена SKU выполнена",
+    "no-match": "совпадений с активными правилами не было",
+    "non-text": "ответ без текстового тела",
+    "config-error": "ошибка чтения конфигурации — ответ не изменён"
   };
   var status = Object.prototype.hasOwnProperty.call(statuses, report.test.status) ?
-    statuses[report.test.status] : "暂无测试执行记录";
+    statuses[report.test.status] : "выполнений пока не было";
   if (report.test.version === "pro-annual-test-v1" && report.test.status === "no-match") {
-    status = "旧 v1 记录：本次响应未命中 iOS 2TB 前缀";
+    status = "старая запись v1: префикс iOS 2TB не найден";
   }
   var html = [
-    "<!doctype html><html lang=zh-CN><meta charset=utf-8>",
-    "<meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Google One SKU 管理</title>",
+    "<!doctype html><html lang=ru><meta charset=utf-8>",
+    "<meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Управление SKU Google One</title>",
     "<style>*{box-sizing:border-box}body{font:16px/1.6 -apple-system,BlinkMacSystemFont,sans-serif;max-width:960px;margin:24px auto;padding:0 18px;color:#1c2737;background:#f5f7fa}section{background:white;border:1px solid #dde3ec;border-radius:12px;padding:18px;margin:18px 0}h1{font-size:24px;margin-bottom:10px}h2{font-size:20px}code{overflow-wrap:anywhere}a{color:#1259be}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}.scroll{overflow:auto}.note{color:#46556b}.badge,.success{background:#e0f4e8;color:#176238;padding:8px 12px;border-radius:8px}.badge{display:inline-block}.error{background:#fff0ef;color:#9b2420;padding:12px;border-radius:8px;overflow-wrap:anywhere}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}.actions form{margin:0}button,.actions a{font:inherit;padding:10px 16px;border:0;border-radius:8px;cursor:pointer;text-decoration:none}.actions a,button{background:#e4eaf3;color:#1c2737}.primary{background:#1259be;color:white}.delete{background:#fff0ef;color:#9b2420}fieldset{min-width:0;margin:0;border:1px solid #d7e0ec;border-radius:10px;padding:16px}legend{font-weight:600;padding:0 6px}.rule{margin:20px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields label{font-weight:600;min-width:0}input[type=text],select{font:16px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;width:100%;padding:12px;margin-top:6px;border:1px solid #a7b5c8;border-radius:7px;background:white;color:#1c2737}input[type=text]{font-family:ui-monospace,SFMono-Regular,monospace}.check{display:flex;align-items:center;gap:10px;align-self:end;min-height:48px}.check input{width:20px;height:20px}.rule .actions{margin-bottom:0}button:disabled,fieldset:disabled{opacity:.55}button:disabled{cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #568ae3;outline-offset:3px}.reset{margin-top:24px}.preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.preset{min-width:0;margin:0}.preset fieldset{height:100%;display:flex;flex-direction:column}.preset legend{max-width:100%;font-size:16px}.preset .note{font-size:14px}.preset-pair{padding:10px;margin:12px 0;background:#f5f7fa;border-radius:6px}.preset-pair code{display:block;font-size:13px;line-height:1.6}.preset-state{align-self:flex-start;font-size:13px;padding:5px 8px;margin:0 0 12px;background:#e0f4e8;color:#176238;border-radius:6px}.preset button{width:100%;margin-top:auto}@media(max-width:600px){body{padding:0 10px;margin:16px auto}section{padding:14px}fieldset{padding:12px}.fields,.preset-grid{grid-template-columns:1fr}.actions{gap:8px}button{padding:10px 12px}}</style>",
-    "<h1>Google One SKU 管理</h1>",
-    "<p class=badge>本机脚本已接管 · " + VERSION + "</p>",
-    "<p><strong>当前报告入口：" + modeName(report.configuredMode) + "</strong></p>",
-    "<nav class=actions aria-label=报告操作><form method=get action=\"" + ROOT + "\"><button class=primary type=submit name=format value=txt>📄 导出日志到 TXT 文本</button></form><form method=get action=\"" + ROOT + "\"><button type=submit name=format value=json>导出 JSON</button></form><a href=\"" + ROOT + "\">刷新报告</a></nav>",
-    "<p class=note>此页由当前设备的 Shadowrocket 生成；地址栏沿用 one.google.com，映射配置与采集记录保存在当前设备。</p>",
-    "<p class=note>保持一个 G1 ACQ 模块开启即可：先采集原始响应中的编号，再按已保存的规则改写。</p>",
+    "<h1>Управление SKU Google One</h1>",
+    "<p class=badge>Локальный скрипт активен · " + VERSION + "</p>",
+    "<p><strong>Текущий режим: " + modeName(report.configuredMode) + "</strong></p>",
+    "<nav class=actions aria-label=\"Действия отчёта\"><form method=get action=\"" + ROOT + "\"><button class=primary type=submit name=format value=txt>📄 Экспорт логов (TXT)</button></form><form method=get action=\"" + ROOT + "\"><button type=submit name=format value=json>Экспорт JSON</button></form><a href=\"" + ROOT + "\">Обновить</a></nav>",
+    "<p class=note>Страница сгенерирована локально в Shadowrocket на вашем iPhone; адрес one.google.com используется только как точка входа, все настройки и логи хранятся локально.</p>",
+    "<p class=note>Держите включённым только один модуль G1 ACQ: сначала скрипт собирает исходные SKU из ответов, затем подменяет их по активным правилам.</p>",
     actionError ? "<p class=error role=alert>" + escape(actionError) + "</p>" : "",
     noticeText ? "<p class=success role=status>" + escape(noticeText) + "</p>" : "",
     clearMessage ? "<p>" + escape(clearMessage) + "</p>" : "",
-    storageAvailable ? "" : "<p>本地存储接口暂未就绪；此页尚未读取到采集记录。</p>",
+    storageAvailable ? "" : "<p>Локальное хранилище пока недоступно — записи ещё не загружены.</p>",
     presetTemplates(), iosCampaignTrapper(), debugLogSection(debugLogs), mappingEditor(),
-    "<section><h2>采集运行记录</h2>",
-    "<p>实际采集脚本：<code>" + escape(report.scan.version || "暂无记录") + "</code><br>实际采集模式：" + modeName(report.scan.mode) + "<br>" + scanVersionStatus + "</p>",
-    "<p>已扫描文本响应：" + report.scan.scannedResponses + "；已记录非文本响应：" + report.scan.nonTextResponses +
-      "；含商品编号的响应：" + report.scan.matchedResponses + "；累计编号：" + report.scan.skus.length + "</p>",
-    "<p>最近保存时间（UTC）：" + escape(report.scan.updatedAt || "暂无") + "</p>",
-    latestScan ? "<p><strong>最近一条：" + scanStatuses[latestScan.status] + "</strong><br>识别 " +
-      latestScan.candidateCount + " 个不同编号，新增录入 " + latestScan.addedCount + " 个，容量外 " + latestScan.omittedCount + " 个。</p>" : "",
-    "<p class=note>累计清单按编号去重；收到相同编号会更新次数，清单条数保持不变。先记录计数和时间，重新打开 Google App 方案页，再刷新本报告对照。</p>",
-    "<h3>最近 10 次响应</h3>", recentTable(report.scan.recentResponses),
-    "<p class=note>计数增加且显示重复编号，表示已收到响应；时间和计数保持原值，表示尚无新的匹配响应记录，可核对页面缓存、模块开关、HTTPS 解密、请求域名与脚本日志中的 saved=no。路径仅保存分类。</p></section>",
-    "<section><h2>最近一次映射执行</h2>",
-    "<p>当前配置的 2TB 前缀目标：<code>" + escape(report.configuredTarget || "未启用统一的 2TB 前缀规则") + "</code></p>",
-    "<p class=note>精确规则可覆盖单个 2TB 编号，逐行实际目标见下表；实际商品、价格与扣款周期查看 App Store 购买面板。</p>",
-    "<p>版本：" + escape(report.test.version || "暂无") + "<br>实际映射模式：" + modeName(report.test.mode) + "<br>状态：" + escape(status) + "；总替换次数：" + report.test.hitCount + "；其中 2TB：" + report.test.annualHitCount + "</p>",
-    "<p>2TB 源前缀：<code>g1.ios.2tb.</code><br>该次记录的 2TB 目标：<code>" + escape(report.test.target || "暂无记录") + "</code><br>" + configuredOffers + " 下表保留该次记录的实际目标与备用状态；历史 75p / 90p 备用按原记录显示。<br>执行所用配置保存时间（UTC）：" + escape(report.test.mappingUpdatedAt || "内建默认或旧记录未记录") + "<br>执行时间（UTC）：" + escape(report.test.updatedAt || "暂无") + "</p>",
-    "<p class=note>这里记录的是脚本执行结果；商品是否被 App Store 识别、价格和周期需查看购买面板。</p>",
+    "<section><h2>Статистика перехвата</h2>",
+    "<p>Версия сборщика: <code>" + escape(report.scan.version || "нет данных") + "</code><br>Режим: " + modeName(report.scan.mode) + "<br>" + scanVersionStatus + "</p>",
+    "<p>Текстовых ответов: " + report.scan.scannedResponses + "; нетекстовых: " + report.scan.nonTextResponses +
+      "; с SKU: " + report.scan.matchedResponses + "; уникальных SKU: " + report.scan.skus.length + "</p>",
+    "<p>Последнее обновление (UTC): " + escape(report.scan.updatedAt || "нет") + "</p>",
+    latestScan ? "<p><strong>Последний ответ: " + scanStatuses[latestScan.status] + "</strong><br>Найдено уникальных: " +
+      latestScan.candidateCount + ", новых: " + latestScan.addedCount + ", сверх лимита: " + latestScan.omittedCount + ".</p>" : "",
+    "<p class=note>Список уникальных SKU дедуплицируется: повторные обнаружения увеличивают счётчик, не дублируя строки.</p>",
+    "<h3>Последние 10 ответов</h3>", recentTable(report.scan.recentResponses),
+    "<p class=note>Если время и счётчики не растут — проверьте VPN-тумблер Shadowrocket, режим маршрутизации (Конфигурация), HTTPS-расшифровку, доверие сертификату и перезапустите Google One / Google App.</p></section>",
+    "<section><h2>Последнее выполнение подмены</h2>",
+    "<p>Цель для префикса 2TB: <code>" + escape(report.configuredTarget || "единое правило префикса 2TB не активно") + "</code></p>",
+    "<p class=note>Точные правила имеют приоритет над префиксом; итоговую цену и условия всегда проверяйте в системном окне оплаты App Store.</p>",
+    "<p>Версия: " + escape(report.test.version || "нет") + "<br>Режим: " + modeName(report.test.mode) + "<br>Статус: " + escape(status) + "; всего замен: " + report.test.hitCount + "; из них 2TB: " + report.test.annualHitCount + "</p>",
+    "<p>Префикс 2TB: <code>g1.ios.2tb.</code><br>Записанная цель 2TB: <code>" + escape(report.test.target || "нет") + "</code><br>" + configuredOffers + "<br>Время сохранения конфигурации (UTC): " + escape(report.test.mappingUpdatedAt || "встроенные правила по умолчанию") + "<br>Время выполнения (UTC): " + escape(report.test.updatedAt || "нет") + "</p>",
+    "<p class=note>Здесь отображается только работа скрипта; реальная доступность и цена зависят от Apple App Store.</p>",
     table(report.test.matchedFrom, false), "</section>",
-    "<section><h2>浏览页面时采集到的候选 SKU</h2>",
-    "<p>累计编号：" + report.scan.skus.length + "；同一编号合并计数，每次响应的新增与重复情况见上方采集运行记录。</p>",
-    "<p class=note>编号在改写前从原始响应中提取，并非商店的完整商品目录；脚本生成的替换目标不会自动加入这份清单。</p>",
-    report.scan.truncated ? "<p>记录已达到 300 个上限；清空后可重新采集目标页面。</p>" : "",
+    "<section><h2>Собранные кандидаты SKU</h2>",
+    "<p>Всего уникальных SKU: " + report.scan.skus.length + ".</p>",
+    "<p class=note>SKU извлекаются из исходного ответа сервера до подмены; целевые SKU из правил сюда автоматически не добавляются.</p>",
+    report.scan.truncated ? "<p>Достигнут лимит в 300 записей — очистите журнал, чтобы продолжить сбор.</p>" : "",
     table(report.scan.skus, true),
-    "<p>更新时间（UTC）：" + escape(report.scan.updatedAt || "暂无") + "</p></section>",
-    "<form method=get action=\"" + ROOT + "\"><button name=clear value=1>清空本工具的采集与测试记录</button></form>",
-    "<p class=note>清空记录保留映射配置；浏览方案后刷新本页查看记录，独立采集器和历史改写副本保持停用。</p>",
-    "<section style=\"text-align:center;border:2px solid #1259be;background:#f0f6ff\"><h2 style=\"font-size:22px;margin:6px 0\">📢 有问题联系推特：<a href=\"https://x.com/zixunclub\" target=\"_blank\" rel=\"noopener\">https://x.com/zixunclub</a></h2></section></html>"
+    "<p>Обновлено (UTC): " + escape(report.scan.updatedAt || "нет") + "</p></section>",
+    "<form method=get action=\"" + ROOT + "\"><button name=clear value=1>Очистить журнал сбора и логов</button></form>",
+    "<p class=note>Очистка удаляет только логи и статистику — ваши правила подмены сохраняются.</p>",
+    "<section style=\"text-align:center;border:1px solid #1259be;background:#f0f6ff\"><p style=\"margin:4px 0\"><strong>G1 ACQ Plus (RU Fork)</strong> · <a href=\"https://github.com/VKirill/g1-acq-plus\" target=\"_blank\" rel=\"noopener\">github.com/VKirill/g1-acq-plus</a></p><p class=note style=\"margin:4px 0;font-size:13px\">На базе <a href=\"https://github.com/Dgkncn/g1-acq-plus\" target=\"_blank\" rel=\"noopener\">Dgkncn/g1-acq-plus</a> и <a href=\"https://github.com/crhywun/g1-acq\" target=\"_blank\" rel=\"noopener\">crhywun/g1-acq</a></p></section></html>"
   ].join("");
   $done({ response: { status: responseStatus, headers: headers, body: html } });
 })();

@@ -167,8 +167,8 @@ test("report warns if stale blocked g1.ios.30tb.m is still saved in custom confi
     })]
   ]);
   const html = run("g1-sku-report.js", { url: REPORT, storage }).payload.response.body;
-  assert(html.includes("检测到本机仍保存着旧版已封堵的 <code>g1.ios.30tb.m</code>"));
-  assert(html.includes("本机脚本已接管 · v9.7.0"));
+  assert(html.includes("На устройстве всё ещё сохранено устаревшее заблокированное правило <code>g1.ios.30tb.m</code>"));
+  assert(html.includes("Локальный скрипт активен · v9.7.0"));
 });
 
 test("collector and scanner discover g1.*, com.google.one.*, com.google.gemini.* and com.google.GoogleMobile.* IDs", () => {
@@ -219,7 +219,7 @@ test("v7 and v8 Shadowrocket modules reference v9.7.0 and valid GitHub raw scrip
     assert.equal(scripts.length, 2);
     for (const line of scripts) {
       const scriptUrl = line.match(/script-path=([^,\s]+)/)[1];
-      assert.match(scriptUrl, /^https:\/\/raw\.githubusercontent\.com\/Dgkncn\/g1-acq-plus\/main\/[a-z0-9.-]+\.js$/);
+      assert.match(scriptUrl, /^https:\/\/raw\.githubusercontent\.com\/VKirill\/g1-acq-plus\/main\/[a-z0-9.-]+\.js$/);
       assert(fs.existsSync(path.join(root, scriptUrl.split("/").at(-1))));
     }
   }
