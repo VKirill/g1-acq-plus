@@ -1026,7 +1026,7 @@ function createG1MappingConfig(store) {
     "<p>Обновлено (UTC): " + escape(report.scan.updatedAt || "нет") + "</p></section>",
     "<form method=get action=\"" + ROOT + "\"><button name=clear value=1>Очистить журнал сбора и логов</button></form>",
     "<p class=note>Очистка удаляет только логи и статистику — ваши правила подмены сохраняются.</p>",
-    "<section style=\"text-align:center;border:1px solid #1259be;background:#f0f6ff\"><p style=\"margin:4px 0\"><strong>G1 ACQ Plus (RU Fork)</strong> · <a href=\"https://github.com/VKirill/g1-acq-plus\" target=\"_blank\" rel=\"noopener\">github.com/VKirill/g1-acq-plus</a></p><p class=note style=\"margin:4px 0;font-size:13px\">На базе <a href=\"https://github.com/Dgkncn/g1-acq-plus\" target=\"_blank\" rel=\"noopener\">Dgkncn/g1-acq-plus</a> и <a href=\"https://github.com/crhywun/g1-acq\" target=\"_blank\" rel=\"noopener\">crhywun/g1-acq</a></p></section></html>"
+    "<section style=\"text-align:center;border:1px solid #1259be;background:#f0f6ff\"><p style=\"margin:4px 0\"><strong>G1 ACQ Plus (RU Fork · Кирилл Вечкасов)</strong> · <a href=\"https://t.me/pomogay_marketing\" target=\"_blank\" rel=\"noopener\">Telegram «Помогающий Маркетолог»</a> · <a href=\"https://github.com/VKirill/g1-acq-plus\" target=\"_blank\" rel=\"noopener\">GitHub</a></p><p class=note style=\"margin:4px 0;font-size:13px\">На базе <a href=\"https://github.com/Dgkncn/g1-acq-plus\" target=\"_blank\" rel=\"noopener\">Dgkncn/g1-acq-plus</a> и <a href=\"https://github.com/crhywun/g1-acq\" target=\"_blank\" rel=\"noopener\">crhywun/g1-acq</a></p></section></html>"
   ].join("");
   $done({ response: { status: responseStatus, headers: headers, body: html } });
 })();

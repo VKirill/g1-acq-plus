@@ -1,8 +1,21 @@
+<div align="center">
+
+<img src="assets/ru/author-avatar.png" width="108" alt="Кирилл Вечкасов — Помогающий Маркетолог">
+
 # 🇹🇷 Google AI Ultra (30 ТБ / 20 ТБ) со скидкой ~70% через Турцию (iOS · RU)
 
-Полностью русифицированный форк [**G1 ACQ Plus (`v9.7.0`)**](https://github.com/VKirill/g1-acq-plus) для **iPhone + Shadowrocket**: переведены сам модуль, локальная панель управления в Safari (`one.google.com/g1-sku-report`) и пошаговая инструкция.
+**Форк, русскую локализацию и личную проверку метода для русскоязычной аудитории сделал Кирилл Вечкасов ([@VKirill](https://github.com/VKirill))**  
+Telegram-канал: [**«Помогающий Маркетолог»**](https://t.me/pomogay_marketing) (`@pomogay_marketing`)
 
-> **Проверено на практике:** на странице тарифа Google показывает полную цену **8 000+ ₺/мес**, а при нажатии в системном окне оплаты Apple App Store списывается **₺2 949,99/мес** за **30 ТБ (Ultra 20x)** или **₺1 989,99/мес** за **20 ТБ (Ultra 5x)**.
+[![Telegram — Помогающий Маркетолог](https://img.shields.io/badge/Telegram-%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B0%D1%8E%D1%89%D0%B8%D0%B9_%D0%9C%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/pomogay_marketing)
+
+</div>
+
+---
+
+Полностью русифицированный форк [**G1 ACQ Plus (`v9.7.0`)**](https://github.com/VKirill/g1-acq-plus) для **iPhone + Shadowrocket**: переведены сам модуль, локальная панель управления в Safari (`one.google.com/g1-sku-report`) и пошаговая инструкция со скриншотами.
+
+> **Проверено лично:** на странице тарифа Google показывает полную цену **8 000+ ₺/мес**, а при нажатии в системном окне оплаты Apple App Store списывается **₺2 949,99/мес** за **30 ТБ (Ultra 20x)** или **₺1 989,99/мес** за **20 ТБ (Ultra 5x)**.
 
 ---
 
@@ -114,7 +127,7 @@ https://one.google.com/g1-sku-report
 
 ## ℹ️ Благодарности и дисклеймер
 
-- **Русская локализация и инструкция:** [**`VKirill/g1-acq-plus`**](https://github.com/VKirill/g1-acq-plus)
+- **Форк, русская локализация и проверка для русскоязычной аудитории:** Кирилл Вечкасов ([**`VKirill/g1-acq-plus`**](https://github.com/VKirill/g1-acq-plus)) · Telegram-канал [**«Помогающий Маркетолог»**](https://t.me/pomogay_marketing) (`@pomogay_marketing`)
 - **Оригинальный проект:** [**`Dgkncn/g1-acq-plus`**](https://github.com/Dgkncn/g1-acq-plus) *(Android-скрипты MuMu + Frida сохранены в [`android-mumu-scripts/`](android-mumu-scripts/))*
 - **Базовая архитектура iOS-модуля:** [**`crhywun/g1-acq`**](https://github.com/crhywun/g1-acq)
 - **Тесты:** `node --test tests/sku-tools.test.cjs`
