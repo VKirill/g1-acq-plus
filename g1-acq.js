@@ -6,9 +6,10 @@
  *   - Ultra 20TB/30TB 1-month free trial mapping contributed by @cehomecambodia-lang (PR #3)
  *   - Extended in v9.7 (g1-acq-plus) with:
  *       1) Full `com.google.gemini.*` / `com.google.one.*` / `com.google.GoogleMobile.*` / `g1.*` SKU namespace & custom rule engine
- *       2) Turkey ~3折 (70% OFF) 30TB replacement SKUs: `com.google.one.30tb.m` (Google One App) & `com.google.GoogleMobile.30tb.m` (Google App)
+ *       2) Turkey ~70% OFF 30TB replacement SKUs: `com.google.one.30tb.m` (Google One App) & `com.google.GoogleMobile.30tb.m` (Google App)
  *       3) Turkey Legacy Ultra 20TB (`g1.ios.20tb.m`, ₺1,989.99/mo) & 2TB Annual (`g1.ios.2tb.y`, ₺499.99/yr)
  *       4) Dual support & automatic client detection for both Google App (`GSA/` / `/ai?`) and standalone Google One App (`/plans`)
+ *   - Russian localization fork: `VKirill/g1-acq-plus` (https://github.com/VKirill/g1-acq-plus), based on `Dgkncn/g1-acq-plus`
  */
 "use strict";
 
@@ -17,10 +18,10 @@ function createG1MappingConfig(store) {
   var LIMIT = 30;
   var DEFAULT_REVISION = "defaults-v9.7-tr30tb";
   var SOURCE_PREFIX = "g1.ios.2tb.";
-  var READ_ERROR = "本地映射存储暂未就绪，本次保持响应原样。";
-  var CONFIG_ERROR = "映射配置格式异常，当前暂停改写；请恢复默认后重新编辑。";
-  var WRITE_ERROR = "保存结果未通过回读核对，请刷新页面查看当前配置。";
-  var REVISION_ERROR = "配置已变化，本次未保存；页面已载入最新规则，请重新编辑。";
+  var READ_ERROR = "Локальное хранилище правил пока недоступно — ответ оставлен без изменений.";
+  var CONFIG_ERROR = "Ошибка формата конфигурации правил — подмена приостановлена; сбросьте настройки к стандартным и отредактируйте заново.";
+  var WRITE_ERROR = "Не удалось подтвердить сохранение конфигурации — обновите страницу для проверки.";
+  var REVISION_ERROR = "Конфигурация изменилась, изменения не сохранены — загружены актуальные правила, повторите редактирование.";
   var RULE_FIELDS = ["id", "match", "from", "to", "enabled"];
   var RECORD_FIELDS = ["schemaVersion", "revision", "updatedAt", "customized", "rules"];
 
@@ -36,8 +37,8 @@ function createG1MappingConfig(store) {
     return [
       {
         id: "tr-ultra-legacy",
-        title: "✅ [存活·默认推荐] 🇹🇷 土区～三折～ 30TB (Google One App) & 20TB 老定价直购",
-        description: "【2026-12-01 最新更新】将 30TB (Ultra 20x) 替换为 Google One App 存活老定价 SKU com.google.one.30tb.m（土区约三折 ₺2,949.99/月 ≈ ¥585/月），并保留 20TB (Ultra 5x) -> g1.ios.20tb.m（₺1,989.99/月 ≈ ¥395/月）。需配合土区 Apple ID，在「Google One App」内点 Ultra 20x / 5x 订阅！（默认模式下若检测到 Google App 会自动切换为 GoogleMobile 编号）",
+        title: "✅ [Актуален · По умолчанию] 🇹🇷 Турция ~−70%: 30 ТБ (Google One) и 20 ТБ",
+        description: "[Обновлено 2026-12-01] Подменяет 30 ТБ (Ultra 20x) на рабочий турецкий SKU com.google.one.30tb.m (~₺2 949,99/мес, скидка ~70%) и 20 ТБ (Ultra 5x) на g1.ios.20tb.m (~₺1 989,99/мес). Нужен турецкий Apple ID в App Store. В режиме по умолчанию для приложения Google (цветная G) автоматически подставляется com.google.GoogleMobile.30tb.m.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
@@ -47,8 +48,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "tr-ultra-gmobile",
-        title: "✅ [存活·Google App专用] 🇹🇷 土区～三折～ 30TB (彩色G图标 GoogleMobile) & 20TB",
-        description: "【2026-12-01 最新更新】将 30TB (Ultra 20x) 替换为 Google App（彩色 G 图标）专属老定价 SKU com.google.GoogleMobile.30tb.m（土区约三折），同时保留 20TB -> g1.ios.20tb.m。操作：挂土区 Apple ID，打开「Google App（彩色 G 图标）→ 右上角头像 → Google One 管理」点 Ultra 20x！",
+        title: "✅ [Актуален · Для Google App] 🇹🇷 Турция ~−70%: 30 ТБ (GoogleMobile) и 20 ТБ",
+        description: "[Обновлено 2026-12-01] Подменяет 30 ТБ (Ultra 20x) на SKU для приложения Google (цветная иконка G) com.google.GoogleMobile.30tb.m (~₺2 949,99/мес) и 20 ТБ на g1.ios.20tb.m. Откройте приложение Google → аватар справа сверху → управление Google One → Ultra 20x.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.GoogleMobile.30tb.m", enabled: true },
@@ -58,8 +59,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "tr-ultra-dual",
-        title: "✅ [双槽位同页双挂] 🇹🇷 土区～三折～ 同时挂载 com.google.one.30tb.m + GoogleMobile.30tb.m",
-        description: "把两个土区三折 30TB SKU 同时挂到同一页面的两个按钮：点「Ultra 20x (30TB)」触发 com.google.one.30tb.m，点「Pro 5TB 按月」触发 com.google.GoogleMobile.30tb.m，点「Ultra 5x (20TB)」触发 g1.ios.20tb.m！无需来回切模板即可在当前 App 内连点实测。",
+        title: "✅ [Двойной режим] 🇹🇷 Турция ~−70%: оба SKU 30 ТБ на одной странице",
+        description: "Вешает оба рабочих турецких SKU 30 ТБ на один экран: кнопка Ultra 20x (30 ТБ) вызывает com.google.one.30tb.m, кнопка Pro 5 ТБ (помесячно) вызывает com.google.GoogleMobile.30tb.m, а Ultra 5x (20 ТБ) — g1.ios.20tb.m. Удобно для быстрой проверки без переключения шаблонов.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
@@ -69,8 +70,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "pro-1yuan",
-        title: "⚠️ [待核验/部分封堵] 🔥 0.05折 / $0.29 / 1元开 Pro 5TB（前三月 99% OFF）",
-        description: "仅把 Ultra 5x (20TB) 单独改写为 com.google.gemini.2tb.ai.m.3month_ip_99p（立减99%）。注：12-01 起部分地区/账号该促销通道已被风控拉闸，若弹窗报错请切回上方「土区～三折～」模板。",
+        title: "⚠️ [Частично заблокирован] 🔥 Pro 5 ТБ за ~$0.29/мес (первые 3 мес. −99%)",
+        description: "Подменяет только Ultra 5x (20 ТБ) на com.google.gemini.2tb.ai.m.3month_ip_99p (скидка 99% на 3 месяца). С 01.12.2026 у части регионов и аккаунтов заблокирован — при ошибке вернитесь к турецкому шаблону выше.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true }
@@ -78,8 +79,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "pro-1yuan-from-2tb",
-        title: "⚠️ [待核验/部分封堵] 🔥 0.05折 / $0.29 / 1元开 Pro 5TB（改 2TB AI 月付槽位）",
-        description: "仅把 Pro 月付 (g1.ios.2tb.ai.m) 单独改写为 com.google.gemini.2tb.ai.m.3month_ip_99p，不改年付避免同 ID 冲突。",
+        title: "⚠️ [Частично заблокирован] 🔥 Pro 5 ТБ за ~$0.29/мес (слот 2 ТБ помесячно)",
+        description: "Подменяет только помесячный тариф Pro (g1.ios.2tb.ai.m) на com.google.gemini.2tb.ai.m.3month_ip_99p, не затрагивая годовой тариф во избежание конфликта ID.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.2tb.ai.m", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true }
@@ -87,8 +88,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "pro-12months-90p",
-        title: "⚠️ [可弹窗但促销已停·回退原价] <s>2TB / Pro 5TB · 全年 12个月 1折 (90p)</s>",
-        description: "【实测：商品 ID 仍存在可弹窗，但 Apple Store 后台已关闭 $1.99 首年 1 折属性，弹窗显示原价 $19.99/月】仅把 g1.ios.2tb.ai.m 改写为 g1.2tb.ai.12months_ip_90p。",
+        title: "⚠️ [Акция отключена · полная цена] <s>2 ТБ / Pro 5 ТБ · 12 мес. −90% (90p)</s>",
+        description: "SKU ещё открывает окно оплаты, но в iOS App Store промо-скидка $1.99/мес отключена и отображается полная цена $19.99/мес (подменяет g1.ios.2tb.ai.m → g1.2tb.ai.12months_ip_90p).",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.2tb.ai.m", to: "g1.2tb.ai.12months_ip_90p", enabled: true }
@@ -96,8 +97,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "ultra-75p",
-        title: "❌ [已拉闸下架] <s>真 Ultra 20TB / 30TB · 三个月 2.5折 (75p)</s>",
-        description: "【实测已拉闸：点击提示「购买交易未完成」】原 g1.20tb.3months_ip_75p.acq 与 g1.ai.ultra.3months_ip_75p.acq 已从 iOS App Store 下架，仅留档备查。",
+        title: "❌ [Снят с продажи] <s>Ultra 20 ТБ / 30 ТБ · 3 мес. −75% (75p)</s>",
+        description: "Снят с продажи в iOS App Store (при нажатии выдаёт ошибку транзакции): g1.20tb.3months_ip_75p.acq и g1.ai.ultra.3months_ip_75p.acq. Оставлен для справки.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.20tb.3months_ip_75p.acq", enabled: true },
@@ -106,8 +107,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "ultra-1m-free",
-        title: "❌ [已拉闸下架] <s>真 Ultra 20TB / 30TB · 1个月 $0 免费试用</s>",
-        description: "【实测已拉闸：点击提示「购买交易未完成」】原 g1.20tb.1month_eft.acq 与 g1.ai.ultra.1month_eft.acq 在 iOS 端已不可用，仅留档备查。",
+        title: "❌ [Снят с продажи] <s>Ultra 20 ТБ / 30 ТБ · 1 мес. бесплатно ($0)</s>",
+        description: "Снят с продажи в iOS App Store (при нажатии выдаёт ошибку транзакции): g1.20tb.1month_eft.acq и g1.ai.ultra.1month_eft.acq. Оставлен для справки.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.20tb.1month_eft.acq", enabled: true },
@@ -116,8 +117,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-3-ultra-gemini",
-        title: "🕵️ 10槽位批量探测包 C（真 Ultra 20TB/30TB · com.google.gemini.* 99p/90p/免费家族）",
-        description: "专测真 Ultra (20TB / 30TB) 在 com.google.gemini.* 命名空间下是否存在 0.1折(99p)、1折(90p) 或 1~3个月 $0 免费试用隐藏档！把 10 个候选 Ultra 编号分别塞进页面 10 个按钮，应用后挨个点「按月/包年」所有按钮看哪个能弹出 Apple 付款框！",
+        title: "🕵️ Пакет разведки C (10 слотов · Ultra 20/30 ТБ в com.google.gemini.*)",
+        description: "Тестовый набор для проверки 10 кандидатов Ultra 20/30 ТБ в пространстве com.google.gemini.* (99p / 90p / бесплатный триал). После применения проверьте все кнопки тарифов на экране.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "com.google.gemini.20tb.m.3month_ip_99p", enabled: true },
@@ -134,8 +135,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-4-ultra-g1",
-        title: "🕵️ 10槽位批量探测包 D（真 Ultra 20TB/30TB · One/GoogleMobile/g1.* 家族）",
-        description: "专测真 Ultra (20TB / 30TB) 在 com.google.one.*、com.google.GoogleMobile.* 与 g1.ios.* 命名空间下的 10 个候选档（含 com.google.one.30tb.m、com.google.GoogleMobile.30tb.m、com.google.one.20tb.m、com.google.GoogleMobile.20tb.m 等）。应用后挨个点页面上 10 个按钮实测！",
+        title: "🕵️ Пакет разведки D (10 слотов · Ultra 20/30 ТБ в One / GoogleMobile / g1.*)",
+        description: "Тестовый набор для проверки 10 кандидатов Ultra 20/30 ТБ и 2 ТБ в пространствах com.google.one.*, com.google.GoogleMobile.* и g1.ios.*.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.30tb.ai.pro.m", to: "com.google.one.30tb.m", enabled: true },
@@ -152,8 +153,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-1-gemini",
-        title: "🕵️ 10槽位批量探测包 A（com.google.gemini.* 99p/免费/1折家族）",
-        description: "把页面上的 10 个套餐按钮分别替换成 10 个不同的 com.google.gemini.* 候选隐藏 ID！应用后打开升级页，挨个点击「按月/按年」的 100GB/400GB/2TB/Pro/Ultra 按钮：哪个按钮能弹出 Apple 付款框（不报交易未完成），说明该槽位对应的隐藏 ID 在 iOS 真实可购！",
+        title: "🕵️ Пакет разведки A (10 слотов · com.google.gemini.* 99p / триал / 90p)",
+        description: "Назначает на 10 кнопок тарифов 10 скрытых кандидатов com.google.gemini.*. Если кнопка открывает окно оплаты Apple без ошибки — соответствующий SKU активен в iOS.",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "com.google.gemini.2tb.ai.m.3month_ip_99p", enabled: true },
@@ -170,8 +171,8 @@ function createG1MappingConfig(store) {
       },
       {
         id: "probe-batch-2-g1ios",
-        title: "🕵️ 10槽位批量探测包 B（g1.ios.* & com.google.one.* & GoogleMobile.* 老定价家族）",
-        description: "探测 g1.ios.*、com.google.one.* 与 com.google.GoogleMobile.* 命名空间下的老定价与隐藏促销档（含 com.google.one.30tb.m、com.google.GoogleMobile.30tb.m、g1.ios.20tb.m、g1.ios.2tb.y 等 10 个 ID）。同样挨个点页面按钮测试哪个能唤起 Apple 弹窗！",
+        title: "🕵️ Пакет разведки B (10 слотов · архивные g1.ios.* / One / GoogleMobile)",
+        description: "Проверяет 10 архивных и промо-SKU в пространствах g1.ios.*, com.google.one.* и com.google.GoogleMobile.* (включая 30 ТБ, 20 ТБ, 10 ТБ и годовой 2 ТБ).",
         replaceAll: true,
         rules: [
           { match: "exact", from: "g1.ios.20tb.m.v2", to: "g1.ios.20tb.m", enabled: true },
@@ -212,7 +213,7 @@ function createG1MappingConfig(store) {
 
   function validateRules(value) {
     if (!Array.isArray(value) || value.length > LIMIT) {
-      return invalidRules("映射需要规则列表，最多保存 30 条。");
+      return invalidRules("Ожидается список правил (максимум 30 записей).");
     }
     var rules = [];
     var ids = Object.create(null);
@@ -224,12 +225,12 @@ function createG1MappingConfig(store) {
           (rule.match !== "exact" && rule.match !== "prefix") ||
           !(rule.match === "exact" ? validSku(rule.from) : validPrefix(rule.from)) ||
           !validSku(rule.to) || typeof rule.enabled !== "boolean") {
-        return invalidRules("请填写完整 SKU；前缀需以点结尾，目标需为 g1.、com.google.one.、com.google.gemini. 或 com.google.GoogleMobile. 编号。");
+        return invalidRules("Укажите корректный SKU; префикс должен заканчиваться точкой, а цель начинаться с g1., com.google.one., com.google.gemini. или com.google.GoogleMobile.");
       }
-      if (rule.from === rule.to) return invalidRules("原始 SKU 与目标 SKU 相同，请填写不同的目标。");
-      if (ids[rule.id]) return invalidRules("规则标识重复，请刷新管理页后重试。");
+      if (rule.from === rule.to) return invalidRules("Исходный и целевой SKU совпадают — укажите другую цель.");
+      if (ids[rule.id]) return invalidRules("Дублируется ID правила — обновите страницу и попробуйте снова.");
       var source = rule.match + ":" + rule.from;
-      if (sources[source]) return invalidRules("相同匹配方式的原始 SKU 已存在，请编辑已有规则。");
+      if (sources[source]) return invalidRules("Правило для этого исходного SKU и типа совпадения уже существует — отредактируйте его.");
       ids[rule.id] = true;
       sources[source] = true;
       rules.push({ id: rule.id, match: rule.match, from: rule.from, to: rule.to, enabled: rule.enabled });
@@ -366,7 +367,7 @@ function createG1MappingConfig(store) {
       selected = preset;
       return true;
     });
-    if (!selected) return saveResult(400, "映射模板不存在，请刷新管理页后重试。", current);
+    if (!selected) return saveResult(400, "Шаблон не найден — обновите страницу и повторите попытку.", current);
 
     var rules = selected.replaceAll ? [] : current.rules.slice();
     var ids = Object.create(null);
@@ -738,7 +739,7 @@ function createG1MappingConfig(store) {
     path = path.replace(/\/+$/, "") || "/";
     if (path === "/" || path === "/ai" || path === "/plans") return path;
     if (/^\/_\/[^?#]+\/data\/batchexecute$/.test(path)) return "/_/…/data/batchexecute";
-    return "[其他 one.google.com 路径]";
+    return "[другой путь one.google.com]";
   }
 
   function responseStatus(bodyType, candidateCount, addedCount, omittedCount) {
@@ -753,7 +754,8 @@ function createG1MappingConfig(store) {
     if (typeof row.at !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(row.at) ||
         !isFinite(Date.parse(row.at)) || new Date(row.at).toISOString() !== row.at) return null;
     if (row.path !== "/" && row.path !== "/ai" && row.path !== "/plans" &&
-        row.path !== "/_/…/data/batchexecute" && row.path !== "[其他 one.google.com 路径]") return null;
+        row.path !== "/_/…/data/batchexecute" && row.path !== "[другой путь one.google.com]" &&
+        row.path !== "[其他 one.google.com 路径]") return null;
     if (row.bodyType !== "text" && row.bodyType !== "non-text") return null;
 
     function counter(value, maximum) {
