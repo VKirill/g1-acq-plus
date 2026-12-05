@@ -13,7 +13,7 @@ Telegram-канал: [**«Помогающий Маркетолог»**](https:/
 
 ---
 
-Полностью русифицированный форк [**G1 ACQ Plus (`v9.7.0`)**](https://github.com/VKirill/g1-acq-plus) для **iPhone + Shadowrocket**: переведены сам модуль, локальная панель управления в Safari (`one.google.com/g1-sku-report`) и пошаговая инструкция со скриншотами.
+Полностью русифицированный форк [**G1 ACQ Plus**](https://github.com/VKirill/g1-acq-plus) (синхронизирован с апстримом **`v11.1`**, iOS-модуль Shadowrocket — **`v9.7.0`**): переведены сам модуль для **iPhone + Shadowrocket**, локальная панель управления в Safari (`one.google.com/g1-sku-report`) и пошаговая инструкция со скриншотами, а также подтянуты актуальные Android-скрипты MuMu + Frida (`v11.0`–`v11.1`).
 
 > **Проверено лично:** на странице тарифа Google показывает полную цену **8 000+ ₺/мес**, а при нажатии в системном окне оплаты Apple App Store списывается **₺2 949,99/мес** за **30 ТБ (Ultra 20x)** или **₺1 989,99/мес** за **20 ТБ (Ultra 5x)**.
 
@@ -32,7 +32,7 @@ Telegram-канал: [**«Помогающий Маркетолог»**](https:/
 
 ---
 
-## 💰 Актуальные рабочие тарифы (`v9.7.0`)
+## 💰 Актуальные рабочие тарифы iOS (`v9.7.0`)
 
 | Тариф | Цена в окне Apple (Турция) | Рабочий SKU | Приложение |
 | :--- | :--- | :--- | :--- |
@@ -125,10 +125,33 @@ https://one.google.com/g1-sku-report
 
 ---
 
+## 🤖 Обновления Android-части (MuMu + Frida · `v11.0`–`v11.1`)
+
+В апстриме [`Dgkncn/g1-acq-plus`](https://github.com/Dgkncn/g1-acq-plus) вышли обновления `v11.0` и `v11.1` для ветки **Android (MuMu + Frida)** — они синхронизированы в папке [`android-mumu-scripts/`](android-mumu-scripts/) и в [`docs/`](docs/). iOS-модули (`v9.7.0`) и турецкие SKU для App Store изменений не требовали и работают как прежде.
+
+### ⚡ `v11.1` — Пакетное суммирование бесплатных триалов AI Pro (18 SKU за один чекаут)
+
+- В [`g1stack.py`](android-mumu-scripts/g1stack.py) добавлен режим `--batch`: скрипт за один проход опрашивает **18 кандидатов SKU** (включая `g1.2tb.ai.subs_variant`, `g1.2tb.ai.*_eft`, `g1.5tb.ai.*_eft`, `g1.30tb.ai.12months_eft`, `g1.play.2tb.ai*`, `g1.gemini.2tb.12months_eft`), собирает все доступные `$0`-офферы в один чекаут Google Play и суммирует их за одно подтверждение.
+- Для запуска на Windows добавлены готовые батники:
+  - [`04_Pro试用一键批量叠加.bat`](android-mumu-scripts/04_Pro试用一键批量叠加.bat) — пакетное суммирование (`python g1stack.py --batch`);
+  - [`05_扫描全部免费试用SKU.bat`](android-mumu-scripts/05_扫描全部免费试用SKU.bat) — только сканирование без покупки (`python g1stack.py --batch --dry`).
+- Автоматическое подтверждение срабатывает **только при сумме `US$0.00`**; проблемный 15-месячный тариф исключается автоматически, от каждого SKU берётся один лучший бесплатный оффер.
+
+### 🔬 `v11.0` — Исследование 199 SKU и 20+ новых Android-инструментов
+
+- **Отчёт по SKU (на китайском):** [`docs/SKU-新发现-20261204.md`](docs/SKU-新发现-20261204.md) — проверка 199 SKU через Play Billing:
+  - найден рабочий способ **Mode 5 (`CHARGE_FULL_PRICE`)**: перевод накопленных бесплатных триалов Pro в Ultra 20 ТБ за $99,99 на 191 день (~$15,70/мес);
+  - старые Android-SKU `g1.20tb` и `g1.30tb` сняты Google Play *(на iOS-SKU `com.google.one.30tb.m` и `g1.ios.20tb.m` это не влияет)*;
+  - найдены `g1.20tb.v2`, студенческий `g1.play.helium.student` (AI Plus 400 ГБ), скидки −50% (`*_ip_50p`); подтверждено, что `ip_83p` и `ip_100p` не существуют.
+- **Новые скрипты в [`android-mumu-scripts/`](android-mumu-scripts/):** интерактивное меню на 20 пунктов ([`g1menu.py`](android-mumu-scripts/g1menu.py) + [`启动菜单.bat`](android-mumu-scripts/启动菜单.bat)), обновлённое ядро [`ultra0_opt.py`](android-mumu-scripts/ultra0_opt.py) (208 SKU), сканеры [`g1sweep.py`](android-mumu-scripts/g1sweep.py), [`g1ultra_hunt.py`](android-mumu-scripts/g1ultra_hunt.py), [`g1ipmatrix.py`](android-mumu-scripts/g1ipmatrix.py), [`g1bfmatrix.py`](android-mumu-scripts/g1bfmatrix.py), [`g1aipro_matrix.py`](android-mumu-scripts/g1aipro_matrix.py), проверка региона [`g1region.py`](android-mumu-scripts/g1region.py), пробы апгрейда [`g1probe_upgrade.py`](android-mumu-scripts/g1probe_upgrade.py) и [`g1v2proration.py`](android-mumu-scripts/g1v2proration.py), а также вспомогательный модуль [`modules/module_910.apk`](android-mumu-scripts/modules/module_910.apk).
+- **Справочники (на китайском):** [`docs/工具说明.md`](docs/工具说明.md) (таблица инструментов) и [`docs/说明-v11.txt`](docs/说明-v11.txt) (пошаговое руководство по Android-ветке).
+
+---
+
 ## ℹ️ Благодарности и дисклеймер
 
 - **Форк, русская локализация и проверка для русскоязычной аудитории:** Кирилл Вечкасов ([**`VKirill/g1-acq-plus`**](https://github.com/VKirill/g1-acq-plus)) · Telegram-канал [**«Помогающий Маркетолог»**](https://t.me/pomogay_marketing) (`@pomogay_marketing`)
-- **Оригинальный проект:** [**`Dgkncn/g1-acq-plus`**](https://github.com/Dgkncn/g1-acq-plus) *(Android-скрипты MuMu + Frida сохранены в [`android-mumu-scripts/`](android-mumu-scripts/))*
+- **Оригинальный проект:** [**`Dgkncn/g1-acq-plus`**](https://github.com/Dgkncn/g1-acq-plus) *(Android-скрипты MuMu + Frida синхронизированы до `v11.1` в [`android-mumu-scripts/`](android-mumu-scripts/))*
 - **Базовая архитектура iOS-модуля:** [**`crhywun/g1-acq`**](https://github.com/crhywun/g1-acq)
 - **Тесты:** `node --test tests/sku-tools.test.cjs`
-- **Дисклеймер:** итоговая цена, валюта и условия списания всегда определяются исключительно системным окном оплаты **Apple App Store**. Управлять автопродлением можно в *Настройки iPhone → Apple ID → Подписки*.
+- **Дисклеймер:** итоговая цена, валюта и условия списания всегда определяются исключительно системным окном оплаты **Apple App Store** (или **Google Play** для Android-ветки). Управлять автопродлением на iOS можно в *Настройки iPhone → Apple ID → Подписки*.
